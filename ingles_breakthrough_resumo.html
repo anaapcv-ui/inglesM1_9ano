@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Lab — Resumo Interativo — Inglês 9º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-deep:#080c12;
+  --card:#161c26;
+  --card-2:#1c2330;
+  --border:#2a3344;
+  --border-soft:#222a38;
+  --text:#e6edf3;
+  --text-dim:#8b95a7;
+  --text-soft:#b8c2d3;
+  --amber:#f4b942;
+  --amber-soft:rgba(244,185,66,.15);
+  --mint:#4dd0a9;
+  --mint-soft:rgba(77,208,169,.15);
+  --coral:#ec4899;
+  --coral-soft:rgba(236,72,153,.15);
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,.18);
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --shadow-soft:0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);
+  background-image:radial-gradient(circle at 20% 10%,rgba(244,185,66,.04) 0,transparent 50%),radial-gradient(circle at 80% 80%,rgba(77,208,169,.04) 0,transparent 50%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,1 58,15 58,37 30,51 2,37 2,15' fill='none' stroke='%23222a38' stroke-width='0.8'/></svg>");
+  background-size:auto,auto,60px 52px;background-attachment:fixed;color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:60px}
+header{text-align:center;padding:38px 20px 22px;background:linear-gradient(180deg,rgba(244,185,66,.06) 0,transparent 100%);border-bottom:1px solid var(--border-soft)}
+.lab-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--amber);color:var(--amber);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;box-shadow:var(--shadow-soft)}
+.lab-badge::before{content:'';width:8px;height:8px;background:var(--amber);border-radius:50%;box-shadow:0 0 8px var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--amber) 0%,#fde68a 50%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--text-dim)}
+.unit-tag{display:block;margin-top:10px;font-size:.85rem;color:var(--text-soft);letter-spacing:.05em}
+.tabs-wrap{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 0}
+.tabs{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.tabs::-webkit-scrollbar{height:4px}
+.tabs::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.tab{flex-shrink:0;background:var(--card);border:1px solid var(--border);color:var(--text-dim);padding:9px 16px;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tab:hover{border-color:var(--amber);color:var(--text)}
+.tab.active{background:var(--amber);color:var(--bg-deep);border-color:var(--amber);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:30px 18px}
+.tab-content{display:none;animation:fadeIn .4s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section-head{margin-bottom:26px;padding-left:16px;border-left:4px solid var(--amber)}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.section-sub{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--text-dim)}
+.audio-term{display:inline-flex;align-items:center;gap:6px;background:var(--mint-soft);border:1px solid var(--mint);color:var(--mint);padding:3px 8px 3px 10px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:.86rem;margin:2px 3px;vertical-align:middle}
+.audio-btn{background:var(--mint);color:var(--bg-deep);border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.7rem;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s;padding:0}
+.audio-btn:hover{transform:scale(1.15)}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--amber);border-radius:14px;padding:22px 22px 20px;box-shadow:var(--shadow-soft);position:relative;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card.coral{border-top-color:var(--coral)}
+.card.mint{border-top-color:var(--mint)}
+.card.red{border-top-color:var(--red)}
+.card-pin{position:absolute;top:14px;right:14px;width:10px;height:10px;background:var(--amber);border-radius:50%;box-shadow:0 0 0 2px var(--bg-deep),0 2px 4px rgba(0,0,0,.3)}
+.card.coral .card-pin{background:var(--coral)}
+.card.mint .card-pin{background:var(--mint)}
+.card.red .card-pin{background:var(--red)}
+.card-tag{font-family:'Caveat',cursive;font-size:1rem;color:var(--text-dim);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.card-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:10px;line-height:1.3}
+.card-text{color:var(--text-soft);font-size:.92rem}
+.card-text strong{color:var(--text);font-weight:600}
+.card-text em{color:var(--mint);font-style:italic}
+.wide-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--mint);border-radius:14px;padding:22px 24px;margin-bottom:24px;box-shadow:var(--shadow-soft)}
+.wide-card-title{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:var(--mint);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.formula-table{display:grid;gap:10px}
+.formula-row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px}
+.tense-label{font-family:'Caveat',cursive;font-size:1.05rem;color:var(--amber);font-weight:700;min-width:120px}
+.formula{font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--mint);background:var(--mint-soft);padding:5px 10px;border-radius:6px;font-size:.88rem;display:inline-block}
+.example-mini{color:var(--text-dim);font-size:.85rem;font-style:italic}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.flip-card{perspective:1000px;height:140px;cursor:pointer}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:14px;text-align:center}
+.flip-front{background:var(--card);border:1px solid var(--amber);color:var(--amber)}
+.flip-front .emoji{font-size:1.8rem;margin-bottom:6px}
+.flip-front .word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem}
+.flip-back{background:var(--amber);color:var(--bg-deep);transform:rotateY(180deg);font-family:'Inter',sans-serif;font-weight:500;font-size:.85rem;line-height:1.4}
+.postit{background:linear-gradient(135deg,#c9a227 0%,#e0b830 100%);color:#1a1206;border-radius:4px;padding:18px 22px 18px 28px;font-family:'Caveat',cursive;font-size:1.15rem;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 -10px 20px rgba(0,0,0,.08);transform:rotate(-1deg);margin:26px 0;position:relative;font-weight:400}
+.postit::before{content:'📌';position:absolute;top:-6px;left:14px;font-size:1.2rem}
+.postit-label{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;display:block;margin-bottom:4px;letter-spacing:.05em}
+.postit.right{transform:rotate(1deg)}
+.traps{background:var(--red-soft);border:1px solid var(--red);border-left:5px solid var(--red);border-radius:12px;padding:20px 22px;margin:26px 0}
+.traps-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.traps ul{list-style:none}
+.traps li{padding:8px 0;color:var(--text-soft);font-size:.92rem;border-bottom:1px dashed rgba(239,68,68,.2)}
+.traps li:last-child{border-bottom:none}
+.traps strong{color:var(--text);font-weight:600}
+.traps em{color:var(--red);font-style:italic}
+.vocab-section{margin-bottom:32px}
+.vocab-section-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--amber);margin-bottom:14px;padding-bottom:8px;border-bottom:1px dashed var(--border);display:flex;align-items:center;gap:10px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vocab-card{background:var(--card-2);border:1px solid var(--border);border-top:3px solid var(--mint);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-soft);transition:transform .2s,border-color .2s}
+.vocab-card:hover{border-color:var(--mint);transform:translateY(-2px)}
+.vocab-card.coral{border-top-color:var(--coral)}
+.vocab-card.amber{border-top-color:var(--amber)}
+.vocab-card.red{border-top-color:var(--red)}
+.vocab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.vocab-word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;color:var(--text)}
+.vocab-pos{font-family:'Caveat',cursive;font-size:.95rem;color:var(--text-dim);display:block;margin-top:-2px}
+.vocab-trans{color:var(--text-soft);font-size:.9rem;margin-top:4px}
+.vocab-trans strong{color:var(--mint);font-weight:500;font-style:italic}
+.vocab-example{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-soft);color:var(--text-dim);font-size:.85rem;font-style:italic}
+.vocab-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.vocab-pair > div{background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px;padding:10px 12px}
+.vocab-pair .pair-word{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--amber);margin-bottom:2px;display:flex;align-items:center;gap:4px;font-size:.95rem}
+.vocab-pair .pair-def{font-size:.82rem;color:var(--text-dim)}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gloss-item{background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:10px;padding:14px 16px}
+.gloss-term{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--amber);font-size:.98rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;gap:8px}
+.gloss-def{color:var(--text-soft);font-size:.86rem}
+.gloss-def em{color:var(--text-dim);font-style:italic}
+@media(max-width:600px){header{padding:28px 16px 18px}.section-title{font-size:1.5rem}.formula-row{grid-template-columns:1fr;gap:6px}.tense-label{min-width:auto}main{padding:24px 14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="lab-badge">🧪 Resumo Interativo</span>
+  <h1>GRAMMAR LAB</h1>
+  <p class="subtitle">resumo · english 9th grade</p>
+  <span class="unit-tag">UNITS 3 &amp; 4 — Passive Voice · Future Progressive · Future Perfect</span>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="passive">🔁 Passive Voice</button>
+    <button class="tab" data-tab="future-prog">⏳ Future Progressive</button>
+    <button class="tab" data-tab="future-perf">✅ Future Perfect</button>
+    <button class="tab" data-tab="vocab">📚 Vocabulary</button>
+    <button class="tab" data-tab="glossary">📖 Glossary</button>
+  </div>
+</div>
+
+<main>
+
+<section class="tab-content active" id="tab-passive">
+  <div class="section-head">
+    <h2 class="section-title">The Passive Voice</h2>
+    <p class="section-sub">~ when the action is more important than who did it ~</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-pin"></div>
+      <span class="card-tag">💡 Concept</span>
+      <h3 class="card-title">When to use the passive</h3>
+      <p class="card-text">Quando o foco da frase é <strong>o que recebe a ação</strong>, não quem faz. Ex.: <em>"Cricket is played in India"</em> destaca o esporte, não os jogadores.</p>
+    </div>
+    <div class="card mint">
+      <div class="card-pin"></div>
+      <span class="card-tag">⚙️ How it works</span>
+      <h3 class="card-title">Active → Passive</h3>
+      <p class="card-text">O <strong>objeto</strong> da frase ativa vira o <strong>sujeito</strong> da passiva. Quem fazia a ação aparece no fim, com <em>by</em> (se importante).</p>
+    </div>
+    <div class="card coral">
+      <div class="card-pin"></div>
+      <span class="card-tag">⚠️ Watch out</span>
+      <h3 class="card-title">Past participle is key</h3>
+      <p class="card-text">O verbo principal SEMPRE vai pro <strong>particípio passado</strong>: <em>play → played, win → won, write → written, break → broken</em>.</p>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <h3 class="wide-card-title">🧬 The 4 passive formulas</h3>
+    <div class="formula-table">
+      <div class="formula-row">
+        <div class="tense-label">Simple Present</div>
+        <span class="formula">am / is / are + past participle</span>
+        <span class="example-mini">Tennis <em>is played</em> on grass.</span>
+      </div>
+      <div class="formula-row">
+        <div class="tense-label">Simple Past</div>
+        <span class="formula">was / were + past participle</span>
+        <span class="example-mini">The cup <em>was won</em> by Brazil.</span>
+      </div>
+      <div class="formula-row">
+        <div class="tense-label">Future (will)</div>
+        <span class="formula">will be + past participle</span>
+        <span class="example-mini">The school <em>will be built</em> here.</span>
+      </div>
+      <div class="formula-row">
+        <div class="tense-label">Future (going to)</div>
+        <span class="formula">is/are going to be + past participle</span>
+        <span class="example-mini">Medals <em>are going to be made</em>.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide-card" style="border-left-color:var(--coral)">
+    <h3 class="wide-card-title" style="color:var(--coral)">❓ Passive Questions</h3>
+    <p class="card-text" style="margin-bottom:14px">Inverte o auxiliar (am/is/are/was/were/will) com o sujeito. Estrutura: <span class="formula" style="background:var(--coral-soft);color:var(--coral)">(Wh-) + auxiliar + sujeito + past participle?</span></p>
+    <div style="display:grid;gap:10px">
+      <div style="padding:10px 14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px"><span class="audio-term">Is sushi eaten in Japan?<button class="audio-btn" onclick="speak('Is sushi eaten in Japan?')" aria-label="Ouvir">🔊</button></span> <em style="color:var(--text-dim);font-size:.85rem">(present)</em></div>
+      <div style="padding:10px 14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px"><span class="audio-term">Were computers invented by Bill Gates?<button class="audio-btn" onclick="speak('Were computers invented by Bill Gates?')" aria-label="Ouvir">🔊</button></span> <em style="color:var(--text-dim);font-size:.85rem">(past)</em></div>
+      <div style="padding:10px 14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px"><span class="audio-term">Will the new school be built here?<button class="audio-btn" onclick="speak('Will the new school be built here?')" aria-label="Ouvir">🔊</button></span> <em style="color:var(--text-dim);font-size:.85rem">(future will)</em></div>
+      <div style="padding:10px 14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:8px"><span class="audio-term">Is the TV show going to be recorded tomorrow?<button class="audio-btn" onclick="speak('Is the TV show going to be recorded tomorrow?')" aria-label="Ouvir">🔊</button></span> <em style="color:var(--text-dim);font-size:.85rem">(going to)</em></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Space Grotesk';color:var(--mint);margin-bottom:14px;font-size:1.15rem">🔄 Verbos irregulares essenciais — clique para virar</h3>
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">✍️</div><div class="word">write</div></div><div class="flip-back">past: <strong>wrote</strong><br>participle: <strong>written</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🏆</div><div class="word">win</div></div><div class="flip-back">past: <strong>won</strong><br>participle: <strong>won</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">💔</div><div class="word">break</div></div><div class="flip-back">past: <strong>broke</strong><br>participle: <strong>broken</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🎁</div><div class="word">give</div></div><div class="flip-back">past: <strong>gave</strong><br>participle: <strong>given</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🏟️</div><div class="word">hold</div></div><div class="flip-back">past: <strong>held</strong><br>participle: <strong>held</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🔨</div><div class="word">make</div></div><div class="flip-back">past: <strong>made</strong><br>participle: <strong>made</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">👀</div><div class="word">see</div></div><div class="flip-back">past: <strong>saw</strong><br>participle: <strong>seen</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">📤</div><div class="word">take</div></div><div class="flip-back">past: <strong>took</strong><br>participle: <strong>taken</strong></div></div></div>
+  </div>
+
+  <div class="postit">
+    <span class="postit-label">⚡ Dica de prova</span>
+    Procura SEMPRE o particípio passado e o "be" do tamanho certo (am/is/are/was/were/will be). Se o "be" sumir, perde a questão!
+  </div>
+
+  <div class="traps">
+    <h3 class="traps-title">⚠ Alertas de pegadinha</h3>
+    <ul>
+      <li><strong>"will won" está ERRADO.</strong> Sempre <em>will <strong>be</strong> won</em>. Esse "be" some na cabeça da gente, mas é obrigatório.</li>
+      <li><strong>Sujeito plural pede "were", não "was".</strong> The medals <em>were</em> made (✓) · The medals <em>was</em> made (✗).</li>
+      <li><strong>Particípio não é passado simples.</strong> Não confunda: <em>I went</em> (passado) ≠ <em>It was gone</em> (particípio na passiva).</li>
+      <li><strong>Confunde "by" com "with"?</strong> Use <em>by</em> para QUEM fez a ação (by John), e <em>with</em> para o INSTRUMENTO (with a knife).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-content" id="tab-future-prog">
+  <div class="section-head">
+    <h2 class="section-title">Future Progressive</h2>
+    <p class="section-sub">~ what you'll be doing at a specific future moment ~</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-pin"></div>
+      <span class="card-tag">💡 Concept</span>
+      <h3 class="card-title">Ação em andamento no futuro</h3>
+      <p class="card-text">Mostra uma ação que <strong>estará acontecendo</strong> num momento específico no futuro — não terminada, não nem começada: em <em>progresso</em>.</p>
+    </div>
+    <div class="card mint">
+      <div class="card-pin"></div>
+      <span class="card-tag">⚙️ Formula</span>
+      <h3 class="card-title">will be + verb-ing</h3>
+      <p class="card-text">Ex.: <span class="audio-term">This time tomorrow, I will be flying to Paris.<button class="audio-btn" onclick="speak('This time tomorrow, I will be flying to Paris.')" aria-label="Ouvir">🔊</button></span></p>
+    </div>
+    <div class="card coral">
+      <div class="card-pin"></div>
+      <span class="card-tag">⚠️ State verbs</span>
+      <h3 class="card-title">Não use com verbos de estado</h3>
+      <p class="card-text">Verbos como <strong>be, seem, know, like, love, want</strong> normalmente <strong>NÃO</strong> aparecem no future progressive. Diga: <em>"I'll know"</em> — não "I'll be knowing".</p>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <h3 class="wide-card-title">📌 Quando usar</h3>
+    <ul style="list-style:none;color:var(--text-soft);font-size:.94rem">
+      <li style="padding:8px 0;border-bottom:1px dashed var(--border-soft)">▸ Ação em <strong>progresso</strong> num momento futuro: <em>"At 10am tomorrow I'll be taking the test."</em></li>
+      <li style="padding:8px 0;border-bottom:1px dashed var(--border-soft)">▸ Planos quase certos: <em>"Next year, we'll be looking to double the number of donations."</em></li>
+      <li style="padding:8px 0">▸ Previsões educadas: <em>"You'll be enjoying the hike through the mountains."</em></li>
+    </ul>
+  </div>
+
+  <h3 style="font-family:'Space Grotesk';color:var(--mint);margin-bottom:14px;font-size:1.15rem">🔄 Exemplos do livro — clique para ver a tradução</h3>
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🏄</div><div class="word">will be surfing</div></div><div class="flip-back">estarei surfando<br><em>(em algum momento futuro)</em></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">✈️</div><div class="word">will be taking</div></div><div class="flip-back">estarei pegando<br><em>(um voo, por exemplo)</em></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🚫</div><div class="word">won't be going</div></div><div class="flip-back">não estarei indo<br><em>(forma negativa)</em></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🏠</div><div class="word">might not be living</div></div><div class="flip-back">talvez não esteja morando<br><em>(com modal "might")</em></div></div></div>
+  </div>
+
+  <div class="postit right">
+    <span class="postit-label">⚡ Dica de prova</span>
+    Marcadores típicos: "this time next week / next year / next month" e "at + horário + tomorrow / next week". Quando ver, pense em future progressive!
+  </div>
+
+  <div class="traps">
+    <h3 class="traps-title">⚠ Alertas de pegadinha</h3>
+    <ul>
+      <li><strong>Esquecer o "-ing":</strong> o certo é <em>will be <strong>looking</strong></em>, não "will be look".</li>
+      <li><strong>Esquecer o "be":</strong> <em>will <strong>be</strong> surfing</em>, não "will surfing".</li>
+      <li><strong>Usar com verbo de estado:</strong> <em>"I'll be knowing"</em> está errado — use <em>"I'll know"</em>.</li>
+      <li><strong>Confundir com future perfect:</strong> "will be doing" = em andamento; "will have done" = já terminado.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-content" id="tab-future-perf">
+  <div class="section-head">
+    <h2 class="section-title">Future Perfect</h2>
+    <p class="section-sub">~ what will already be finished by a future point ~</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-pin"></div>
+      <span class="card-tag">💡 Concept</span>
+      <h3 class="card-title">Ação terminada antes de um futuro</h3>
+      <p class="card-text">Mostra uma ação que <strong>JÁ estará terminada</strong> antes de um certo momento no futuro. É como "olhar pra trás" a partir de um ponto futuro.</p>
+    </div>
+    <div class="card mint">
+      <div class="card-pin"></div>
+      <span class="card-tag">⚙️ Formula</span>
+      <h3 class="card-title">will have + past participle</h3>
+      <p class="card-text">Ex.: <span class="audio-term">By 2030, we will have built 5 hospitals.<button class="audio-btn" onclick="speak('By 2030, we will have built 5 hospitals.')" aria-label="Ouvir">🔊</button></span></p>
+    </div>
+    <div class="card coral">
+      <div class="card-pin"></div>
+      <span class="card-tag">⏰ Marcadores</span>
+      <h3 class="card-title">by, before, by the time</h3>
+      <p class="card-text">Essas palavras são <strong>pistas de prova</strong>: <em>by 10pm, by January, by the time you arrive, before long</em>. Quase sempre indicam future perfect.</p>
+    </div>
+  </div>
+
+  <div class="wide-card">
+    <h3 class="wide-card-title">📌 Exemplos do livro Breakthrough</h3>
+    <ul style="list-style:none;color:var(--text-soft);font-size:.94rem">
+      <li style="padding:8px 0;border-bottom:1px dashed var(--border-soft)">▸ <span class="audio-term">We will have dumped 8 million tons of plastic by the end of this year.<button class="audio-btn" onclick="speak('We will have dumped 8 million tons of plastic by the end of this year.')" aria-label="Ouvir">🔊</button></span></li>
+      <li style="padding:8px 0;border-bottom:1px dashed var(--border-soft)">▸ <span class="audio-term">By the time they leave, we will have gotten into at least one silly argument.<button class="audio-btn" onclick="speak('By the time they leave, we will have gotten into at least one silly argument.')" aria-label="Ouvir">🔊</button></span></li>
+      <li style="padding:8px 0">▸ <span class="audio-term">By this time next year, we will have been friends for 10 whole years.<button class="audio-btn" onclick="speak('By this time next year, we will have been friends for 10 whole years.')" aria-label="Ouvir">🔊</button></span></li>
+    </ul>
+  </div>
+
+  <h3 style="font-family:'Space Grotesk';color:var(--mint);margin-bottom:14px;font-size:1.15rem">🔄 Particípios essenciais — clique para virar</h3>
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🍕</div><div class="word">eat</div></div><div class="flip-back">past: <strong>ate</strong><br>participle: <strong>eaten</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🎓</div><div class="word">finish</div></div><div class="flip-back">past: <strong>finished</strong><br>participle: <strong>finished</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">👻</div><div class="word">go</div></div><div class="flip-back">past: <strong>went</strong><br>participle: <strong>gone</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">📖</div><div class="word">read</div></div><div class="flip-back">past: <strong>read</strong><br>participle: <strong>read</strong><br><em>(escrita igual, som diferente!)</em></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🚶</div><div class="word">leave</div></div><div class="flip-back">past: <strong>left</strong><br>participle: <strong>left</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🌱</div><div class="word">grow</div></div><div class="flip-back">past: <strong>grew</strong><br>participle: <strong>grown</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">📞</div><div class="word">do</div></div><div class="flip-back">past: <strong>did</strong><br>participle: <strong>done</strong></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><div class="emoji">🎯</div><div class="word">get</div></div><div class="flip-back">past: <strong>got</strong><br>participle: <strong>gotten / got</strong></div></div></div>
+  </div>
+
+  <div class="postit">
+    <span class="postit-label">⚡ Dica de prova</span>
+    Se aparecer "by" + tempo (by January, by 10pm, by the time…) ou "before long", aposte em future perfect. É quase certo!
+  </div>
+
+  <div class="traps">
+    <h3 class="traps-title">⚠ Alertas de pegadinha</h3>
+    <ul>
+      <li><strong>Esquecer o "have":</strong> o certo é <em>will <strong>have</strong> finished</em>, não "will finished".</li>
+      <li><strong>Usar passado simples no lugar do particípio:</strong> <em>will have <strong>written</strong></em> (✓), não "will have wrote" (✗).</li>
+      <li><strong>State verbs podem ser usados aqui</strong> (diferente do future progressive): <em>"We will have known each other for 10 years"</em> é correto.</li>
+      <li><strong>Future progressive ≠ Future perfect:</strong> "will be eating" = comendo agora no futuro / "will have eaten" = já comi quando algo acontecer.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tab-content" id="tab-vocab">
+  <div class="section-head">
+    <h2 class="section-title">Vocabulary</h2>
+    <p class="section-sub">~ click 🔊 on every word — listen, repeat, memorize ~</p>
+  </div>
+
+  <div class="vocab-section">
+    <h3 class="vocab-section-title">🏅 Sporting Verbs</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-top"><div><div class="vocab-word">take up</div><span class="vocab-pos">phrasal verb</span></div><button class="audio-btn" onclick="speak('take up')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>começar (uma atividade nova)</strong></div>
+        <div class="vocab-example">"I'll take up golf on the weekends."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-top"><div><div class="vocab-word">coaching</div><span class="vocab-pos">noun / -ing verb</span></div><button class="audio-btn" onclick="speak('coaching')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>treinar (como técnico/coach)</strong></div>
+        <div class="vocab-example">"My mom's coaching me to play squash."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-top"><div><div class="vocab-word">set (a record)</div><span class="vocab-pos">verb</span></div><button class="audio-btn" onclick="speak('set a record')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>bater / estabelecer um recorde</strong></div>
+        <div class="vocab-example">"Usain Bolt has set a new world record."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-top"><div><div class="vocab-word">bronze medal</div><span class="vocab-pos">noun</span></div><button class="audio-btn" onclick="speak('bronze medal')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>medalha de bronze</strong></div>
+        <div class="vocab-example">"I got a bronze medal for coming third."</div>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-top"><div><div class="vocab-word">run for marathon</div><span class="vocab-pos">expression</span></div><button class="audio-btn" onclick="speak('run for a marathon')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>correr / treinar para maratona</strong></div>
+        <div class="vocab-example">"I run for the New York City Marathon."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vocab-section">
+    <h3 class="vocab-section-title">🔀 Confusing Verbs — pares perigosos</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card coral">
+        <div class="vocab-top"><div class="vocab-word">remind &times; remember</div><button class="audio-btn" onclick="speak('remind. remember.')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-pair">
+          <div><div class="pair-word">remind <button class="audio-btn" onclick="speak('remind')" aria-label="Ouvir">🔊</button></div><div class="pair-def">lembrar OUTRA pessoa de algo</div></div>
+          <div><div class="pair-word">remember <button class="audio-btn" onclick="speak('remember')" aria-label="Ouvir">🔊</button></div><div class="pair-def">lembrar-se de algo (você mesmo)</div></div>
+        </div>
+      </div>
+      <div class="vocab-card coral">
+        <div class="vocab-top"><div class="vocab-word">beat &times; win</div><button class="audio-btn" onclick="speak('beat. win.')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-pair">
+          <div><div class="pair-word">beat <button class="audio-btn" onclick="speak('beat')" aria-label="Ouvir">🔊</button></div><div class="pair-def">derrotar alguém / um time</div></div>
+          <div><div class="pair-word">win <button class="audio-btn" onclick="speak('win')" aria-label="Ouvir">🔊</button></div><div class="pair-def">ganhar um troféu / jogo</div></div>
+        </div>
+      </div>
+      <div class="vocab-card coral">
+        <div class="vocab-top"><div class="vocab-word">training &times; teaching</div><button class="audio-btn" onclick="speak('training. teaching.')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-pair">
+          <div><div class="pair-word">training <button class="audio-btn" onclick="speak('training')" aria-label="Ouvir">🔊</button></div><div class="pair-def">treinar fisicamente</div></div>
+          <div><div class="pair-word">teaching <button class="audio-btn" onclick="speak('teaching')" aria-label="Ouvir">🔊</button></div><div class="pair-def">ensinar conteúdo / habilidade</div></div>
+        </div>
+      </div>
+      <div class="vocab-card coral">
+        <div class="vocab-top"><div class="vocab-word">practice &times; play</div><button class="audio-btn" onclick="speak('practice. play.')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-pair">
+          <div><div class="pair-word">practice <button class="audio-btn" onclick="speak('practice')" aria-label="Ouvir">🔊</button></div><div class="pair-def">praticar / treinar</div></div>
+          <div><div class="pair-word">play <button class="audio-btn" onclick="speak('play')" aria-label="Ouvir">🔊</button></div><div class="pair-def">jogar (um esporte/jogo)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vocab-section">
+    <h3 class="vocab-section-title">🌳 Nature Idioms — não é literal!</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card amber">
+        <div class="vocab-top"><div><div class="vocab-word">neck of the woods</div><span class="vocab-pos">idiom</span></div><button class="audio-btn" onclick="speak('neck of the woods')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>região / área onde alguém mora</strong></div>
+        <div class="vocab-example">"I never knew you lived in my neck of the woods!"</div>
+      </div>
+      <div class="vocab-card amber">
+        <div class="vocab-top"><div><div class="vocab-word">down to earth</div><span class="vocab-pos">idiom</span></div><button class="audio-btn" onclick="speak('down to earth')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>pessoa simples, "pé no chão"</strong></div>
+        <div class="vocab-example">"Rebecca is the most down to earth person I know."</div>
+      </div>
+      <div class="vocab-card amber">
+        <div class="vocab-top"><div><div class="vocab-word">under the weather</div><span class="vocab-pos">idiom</span></div><button class="audio-btn" onclick="speak('under the weather')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>se sentir mal / doente</strong></div>
+        <div class="vocab-example">"Martha was feeling under the weather."</div>
+      </div>
+      <div class="vocab-card amber">
+        <div class="vocab-top"><div><div class="vocab-word">ray of sunshine</div><span class="vocab-pos">idiom</span></div><button class="audio-btn" onclick="speak('ray of sunshine')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>pessoa alegre, animada</strong></div>
+        <div class="vocab-example">"Aren't you just a ray of sunshine today!"</div>
+      </div>
+      <div class="vocab-card amber">
+        <div class="vocab-top"><div><div class="vocab-word">in deep water</div><span class="vocab-pos">idiom</span></div><button class="audio-btn" onclick="speak('in deep water')" aria-label="Ouvir">🔊</button></div>
+        <div class="vocab-trans"><strong>em grandes problemas, encrencado</strong></div>
+        <div class="vocab-example">"The company was really in deep water."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vocab-section">
+    <h3 class="vocab-section-title">🌍 Environmental Issues — atenção à ortografia!</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">oil spills</div><button class="audio-btn" onclick="speak('oil spills')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>derramamento de óleo</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">noise pollution</div><button class="audio-btn" onclick="speak('noise pollution')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>poluição sonora</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">soil erosion</div><button class="audio-btn" onclick="speak('soil erosion')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>erosão do solo</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">overfishing</div><button class="audio-btn" onclick="speak('overfishing')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>pesca excessiva</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">greenhouse gases</div><button class="audio-btn" onclick="speak('greenhouse gases')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>gases de efeito estufa</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">climate change</div><button class="audio-btn" onclick="speak('climate change')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>mudança climática</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">solid waste</div><button class="audio-btn" onclick="speak('solid waste')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>lixo sólido</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">acid rain</div><button class="audio-btn" onclick="speak('acid rain')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>chuva ácida</strong></div></div>
+      <div class="vocab-card red"><div class="vocab-top"><div class="vocab-word">toxic waste</div><button class="audio-btn" onclick="speak('toxic waste')" aria-label="Ouvir">🔊</button></div><div class="vocab-trans"><strong>resíduos tóxicos</strong></div></div>
+    </div>
+  </div>
+
+  <div class="postit right">
+    <span class="postit-label">⚡ Dica de prova de ortografia</span>
+    Decore como UMA palavra só: <strong>greenhouse</strong>, <strong>overfishing</strong>. E lembre: é "<strong>acid</strong> rain" (não "acidic"), "<strong>solid</strong> waste" (não "solids").
+  </div>
+</section>
+
+<section class="tab-content" id="tab-glossary">
+  <div class="section-head">
+    <h2 class="section-title">Glossary</h2>
+    <p class="section-sub">~ all the key terms with audio ~</p>
+  </div>
+
+  <h3 class="vocab-section-title">🔁 Passive Voice</h3>
+  <div class="glossary" style="margin-bottom:30px">
+    <div class="gloss-item"><div class="gloss-term">passive voice <button class="audio-btn" onclick="speak('passive voice')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Voz passiva. Foca em quem/o que recebe a ação.</div></div>
+    <div class="gloss-item"><div class="gloss-term">past participle <button class="audio-btn" onclick="speak('past participle')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Particípio passado. <em>written, won, played, made.</em></div></div>
+    <div class="gloss-item"><div class="gloss-term">by + agent <button class="audio-btn" onclick="speak('by the agent')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Quem fez a ação (opcional). <em>was won by Brazil.</em></div></div>
+    <div class="gloss-item"><div class="gloss-term">is held <button class="audio-btn" onclick="speak('is held')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">é realizado / acontece (passive present)</div></div>
+    <div class="gloss-item"><div class="gloss-term">was invented <button class="audio-btn" onclick="speak('was invented')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">foi inventado (passive past)</div></div>
+    <div class="gloss-item"><div class="gloss-term">will be built <button class="audio-btn" onclick="speak('will be built')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">será construído (passive future com will)</div></div>
+  </div>
+
+  <h3 class="vocab-section-title">⏳ Future Tenses</h3>
+  <div class="glossary" style="margin-bottom:30px">
+    <div class="gloss-item"><div class="gloss-term">future progressive <button class="audio-btn" onclick="speak('future progressive')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Futuro contínuo. <em>will be + verb-ing.</em></div></div>
+    <div class="gloss-item"><div class="gloss-term">future perfect <button class="audio-btn" onclick="speak('future perfect')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Futuro perfeito. <em>will have + past participle.</em></div></div>
+    <div class="gloss-item"><div class="gloss-term">state verbs <button class="audio-btn" onclick="speak('state verbs')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">Verbos de estado: be, seem, know, like. Não vão pro future progressive.</div></div>
+    <div class="gloss-item"><div class="gloss-term">by the time <button class="audio-btn" onclick="speak('by the time')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">"Quando / até que". Marcador típico do future perfect.</div></div>
+    <div class="gloss-item"><div class="gloss-term">before long <button class="audio-btn" onclick="speak('before long')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">"Em breve / logo". Outro marcador de future perfect.</div></div>
+    <div class="gloss-item"><div class="gloss-term">at this time tomorrow <button class="audio-btn" onclick="speak('at this time tomorrow')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">"A esta hora amanhã". Marcador do future progressive.</div></div>
+  </div>
+
+  <h3 class="vocab-section-title">🏅 Sporting &amp; Confusing Verbs</h3>
+  <div class="glossary" style="margin-bottom:30px">
+    <div class="gloss-item"><div class="gloss-term">take up <button class="audio-btn" onclick="speak('take up')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">começar uma nova atividade</div></div>
+    <div class="gloss-item"><div class="gloss-term">remind <button class="audio-btn" onclick="speak('remind')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">lembrar OUTRA pessoa</div></div>
+    <div class="gloss-item"><div class="gloss-term">remember <button class="audio-btn" onclick="speak('remember')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">lembrar-se de algo</div></div>
+    <div class="gloss-item"><div class="gloss-term">beat <button class="audio-btn" onclick="speak('beat')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">derrotar alguém / um time</div></div>
+    <div class="gloss-item"><div class="gloss-term">win <button class="audio-btn" onclick="speak('win')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">ganhar um troféu / jogo</div></div>
+    <div class="gloss-item"><div class="gloss-term">training <button class="audio-btn" onclick="speak('training')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">treinar fisicamente</div></div>
+    <div class="gloss-item"><div class="gloss-term">teaching <button class="audio-btn" onclick="speak('teaching')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">ensinar conteúdo</div></div>
+    <div class="gloss-item"><div class="gloss-term">practice <button class="audio-btn" onclick="speak('practice')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">praticar regularmente</div></div>
+    <div class="gloss-item"><div class="gloss-term">play <button class="audio-btn" onclick="speak('play')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">jogar um esporte/jogo</div></div>
+    <div class="gloss-item"><div class="gloss-term">set a record <button class="audio-btn" onclick="speak('set a record')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">bater um recorde</div></div>
+  </div>
+
+  <h3 class="vocab-section-title">🌳 Nature Idioms</h3>
+  <div class="glossary" style="margin-bottom:30px">
+    <div class="gloss-item"><div class="gloss-term">neck of the woods <button class="audio-btn" onclick="speak('neck of the woods')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">região / área de morada</div></div>
+    <div class="gloss-item"><div class="gloss-term">down to earth <button class="audio-btn" onclick="speak('down to earth')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">pé no chão, simples</div></div>
+    <div class="gloss-item"><div class="gloss-term">under the weather <button class="audio-btn" onclick="speak('under the weather')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">se sentindo mal / doente</div></div>
+    <div class="gloss-item"><div class="gloss-term">ray of sunshine <button class="audio-btn" onclick="speak('ray of sunshine')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">pessoa alegre, animada</div></div>
+    <div class="gloss-item"><div class="gloss-term">in deep water <button class="audio-btn" onclick="speak('in deep water')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">em grandes problemas</div></div>
+  </div>
+
+  <h3 class="vocab-section-title">🌍 Environmental Vocabulary</h3>
+  <div class="glossary">
+    <div class="gloss-item"><div class="gloss-term">oil spills <button class="audio-btn" onclick="speak('oil spills')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">derramamento de óleo</div></div>
+    <div class="gloss-item"><div class="gloss-term">noise pollution <button class="audio-btn" onclick="speak('noise pollution')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">poluição sonora</div></div>
+    <div class="gloss-item"><div class="gloss-term">soil erosion <button class="audio-btn" onclick="speak('soil erosion')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">erosão do solo</div></div>
+    <div class="gloss-item"><div class="gloss-term">overfishing <button class="audio-btn" onclick="speak('overfishing')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">pesca excessiva</div></div>
+    <div class="gloss-item"><div class="gloss-term">greenhouse gases <button class="audio-btn" onclick="speak('greenhouse gases')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">gases de efeito estufa</div></div>
+    <div class="gloss-item"><div class="gloss-term">climate change <button class="audio-btn" onclick="speak('climate change')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">mudança climática</div></div>
+    <div class="gloss-item"><div class="gloss-term">solid waste <button class="audio-btn" onclick="speak('solid waste')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">lixo sólido</div></div>
+    <div class="gloss-item"><div class="gloss-term">acid rain <button class="audio-btn" onclick="speak('acid rain')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">chuva ácida</div></div>
+    <div class="gloss-item"><div class="gloss-term">toxic waste <button class="audio-btn" onclick="speak('toxic waste')" aria-label="Ouvir">🔊</button></div><div class="gloss-def">resíduos tóxicos</div></div>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+function speak(text){
+  if(!('speechSynthesis' in window)){return}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 1.0;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+target).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+
+</body>
+</html>

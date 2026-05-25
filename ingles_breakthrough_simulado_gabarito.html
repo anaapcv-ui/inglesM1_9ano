@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Lab — Gabarito do Simulado — Inglês 9º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg-deep:#080c12;--card:#161c26;--card-2:#1c2330;--border:#2a3344;--border-soft:#222a38;--text:#e6edf3;--text-dim:#8b95a7;--text-soft:#b8c2d3;--amber:#f4b942;--amber-soft:rgba(244,185,66,.15);--mint:#4dd0a9;--mint-soft:rgba(77,208,169,.15);--coral:#ec4899;--coral-soft:rgba(236,72,153,.15);--red:#ef4444;--red-soft:rgba(239,68,68,.18);--shadow:0 8px 24px rgba(0,0,0,.4);--shadow-soft:0 4px 14px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(244,185,66,.04) 0,transparent 50%),radial-gradient(circle at 80% 80%,rgba(77,208,169,.04) 0,transparent 50%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,1 58,15 58,37 30,51 2,37 2,15' fill='none' stroke='%23222a38' stroke-width='0.8'/></svg>");background-size:auto,auto,60px 52px;background-attachment:fixed;color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:60px}
+header{text-align:center;padding:36px 20px 22px;background:linear-gradient(180deg,rgba(77,208,169,.06) 0,transparent 100%);border-bottom:1px solid var(--border-soft)}
+.lab-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--mint);color:var(--mint);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;box-shadow:var(--shadow-soft)}
+.lab-badge::before{content:'';width:8px;height:8px;background:var(--mint);border-radius:50%;box-shadow:0 0 8px var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--mint) 0%,#fde68a 50%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--text-dim)}
+.unit-tag{display:block;margin-top:8px;font-size:.85rem;color:var(--text-soft);letter-spacing:.05em}
+main{max-width:780px;margin:0 auto;padding:24px 18px}
+
+/* LOCK SCREEN */
+.lock-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 20px;text-align:center}
+.lock-icon{font-size:4rem;margin-bottom:16px;filter:drop-shadow(0 4px 12px rgba(77,208,169,.4))}
+.lock-title{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.lock-sub{color:var(--text-soft);font-size:.95rem;margin-bottom:24px;max-width:480px}
+.lock-input{width:100%;max-width:340px;background:var(--card);border:2px solid var(--border);border-radius:12px;padding:16px 18px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:1.3rem;letter-spacing:.15em;text-align:center;text-transform:uppercase;margin-bottom:14px;transition:all .2s}
+.lock-input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px var(--mint-soft)}
+.lock-btn{background:linear-gradient(135deg,var(--mint),#3aa888);color:var(--bg-deep);border:none;padding:14px 36px;font-family:'Space Grotesk',sans-serif;font-weight:700;border-radius:12px;cursor:pointer;font-size:1rem;letter-spacing:.05em;box-shadow:0 4px 14px rgba(77,208,169,.25);transition:all .2s}
+.lock-btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(77,208,169,.4)}
+.lock-err{display:none;margin-top:14px;color:var(--red);font-size:.9rem;background:var(--red-soft);border:1px solid var(--red);padding:10px 14px;border-radius:8px;max-width:340px}
+.lock-err.show{display:block;animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lock-help{margin-top:30px;padding:18px 20px;background:var(--card);border:1px dashed var(--border);border-radius:10px;max-width:440px;color:var(--text-dim);font-size:.85rem}
+.lock-help strong{color:var(--amber);font-family:'Space Grotesk',sans-serif}
+
+/* CONTENT (HIDDEN UNTIL UNLOCK) */
+.content{display:none}
+.content.show{display:block;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.welcome-banner{background:var(--card);border:1px solid var(--mint);border-left:5px solid var(--mint);border-radius:14px;padding:20px 22px;margin-bottom:24px;box-shadow:var(--shadow-soft)}
+.welcome-banner h2{font-family:'Space Grotesk',sans-serif;color:var(--mint);font-size:1.2rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.welcome-banner p{color:var(--text-soft);font-size:.94rem}
+.welcome-banner em{color:var(--amber);font-style:normal;font-weight:600}
+
+.section-divider{margin:28px 0 14px;padding:10px 14px;background:var(--bg-deep);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;font-family:'Space Grotesk',sans-serif;color:var(--amber);font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:10px}
+
+.answer-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 22px 20px;margin-bottom:18px;box-shadow:var(--shadow-soft)}
+.ac-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.ac-num{flex-shrink:0;width:38px;height:38px;background:var(--mint);color:var(--bg-deep);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.ac-q{color:var(--text);font-size:.96rem;font-weight:500;flex:1}
+.ac-q em{color:var(--coral);font-style:italic}
+.ac-answer{background:var(--mint-soft);border:1px solid var(--mint);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.ac-answer-label{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--mint);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;flex-shrink:0}
+.ac-answer-text{color:var(--text);font-weight:500;font-size:.95rem}
+.ac-explain{background:var(--bg-deep);border:1px dashed var(--border);border-radius:10px;padding:12px 14px;color:var(--text-soft);font-size:.9rem;line-height:1.55}
+.ac-explain strong{color:var(--mint);font-family:'Space Grotesk',sans-serif}
+.ac-explain em{color:var(--amber);font-style:italic}
+
+.tip-box{background:linear-gradient(135deg,#c9a227 0%,#e0b830 100%);color:#1a1206;border-radius:14px;padding:24px 26px;margin-top:30px;box-shadow:var(--shadow)}
+.tip-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.tip-box ul{list-style:none}
+.tip-box li{padding:8px 0 8px 22px;position:relative;font-size:.95rem;line-height:1.5}
+.tip-box li::before{content:'⚡';position:absolute;left:0}
+.tip-box strong{font-weight:700}
+
+.relock-btn{background:var(--card-2);color:var(--text-dim);border:1px solid var(--border);padding:10px 18px;font-family:'Space Grotesk',sans-serif;font-size:.85rem;border-radius:8px;cursor:pointer;margin-top:30px;display:block;margin-left:auto;margin-right:auto}
+.relock-btn:hover{color:var(--text);border-color:var(--text-dim)}
+
+@media(max-width:600px){header{padding:28px 16px 18px}.ac-q{font-size:.9rem}.lock-title{font-size:1.4rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="lab-badge">🔓 Gabarito Oficial</span>
+  <h1>GRAMMAR LAB</h1>
+  <p class="subtitle">answer key · english 9th grade</p>
+  <span class="unit-tag">UNITS 3 &amp; 4 — Simulado · 20 questões</span>
+</header>
+
+<main>
+
+<!-- LOCK SCREEN -->
+<div class="lock-screen" id="lock-screen">
+  <div class="lock-icon">🔐</div>
+  <h2 class="lock-title">Gabarito Bloqueado</h2>
+  <p class="lock-sub">Digite o código de liberação que apareceu no final do simulado. O adulto também pode usar um código mestre.</p>
+
+  <input type="text" class="lock-input" id="lock-input" placeholder="SIM-X-XX" autocomplete="off" maxlength="9">
+  <br>
+  <button class="lock-btn" onclick="tryUnlock()">🔓 Desbloquear</button>
+
+  <div class="lock-err" id="lock-err">Código incorreto. Verifique e tente novamente.</div>
+
+  <div class="lock-help">
+    <strong>💡 Para os pais</strong><br>
+    O código aparece no final do simulado (formato SIM-X-XX, onde X é a nota).<br>
+    Se a criança perdeu o código, use <strong>ADULTO-OK</strong> para liberar.
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="content">
+
+  <div class="welcome-banner">
+    <h2>✅ Gabarito liberado</h2>
+    <p>Aqui estão as <em>20 respostas</em> com explicações detalhadas. Use para corrigir o simulado e entender onde houve dúvida.</p>
+  </div>
+
+  <div id="answers"></div>
+
+  <div class="tip-box">
+    <h3>⚡ Dicas finais pra prova</h3>
+    <ul>
+      <li><strong>Passive Voice:</strong> sempre olhar o "be" + particípio passado. Plural pede are/were, singular pede is/was.</li>
+      <li><strong>Future Progressive:</strong> "this time tomorrow / next week" + verbo terminado em -ing. Não usar com verbos de estado.</li>
+      <li><strong>Future Perfect:</strong> "by + tempo" é a pista. Sempre <em>will have + particípio</em>.</li>
+      <li><strong>Beat × Win:</strong> beat = derrotar TIME/PESSOA; win = ganhar PRÊMIO/JOGO.</li>
+      <li><strong>Remind × Remember:</strong> remind = OUTRA pessoa; remember = você mesmo.</li>
+      <li><strong>Ortografia ambiental:</strong> greenhouse, overfishing (uma palavra só). Noise pollution (sem "s" extra).</li>
+    </ul>
+  </div>
+
+  <button class="relock-btn" onclick="relock()">🔒 Bloquear de novo</button>
+
+</div>
+
+</main>
+
+<script>
+const answers = [
+  {section:"🔁 Passive Voice",q:"Reescreva na voz passiva (present): <em>\"Children read these books every year.\"</em>",correct:"A) These books are read by children every year.",explain:"Present passive: <em>are + past participle</em>. \"Books\" é plural, então <strong>are</strong> + <strong>read</strong> (particípio igual ao infinitivo)."},
+  {section:"🔁 Passive Voice",q:"Complete: <em>\"Cricket _______ in India by millions of people.\"</em>",correct:"B) is played",explain:"\"Cricket\" é singular → <strong>is</strong>. Particípio de play = <strong>played</strong>."},
+  {section:"🔁 Passive Voice",q:"Reescreva no past passive: <em>\"Shakespeare wrote Romeo and Juliet.\"</em>",correct:"B) Romeo and Juliet was written by Shakespeare.",explain:"Past passive: <em>was/were + past participle</em>. \"Romeo and Juliet\" é tratado como singular (um livro/peça) → <strong>was</strong>. Particípio de write = <strong>written</strong>."},
+  {section:"🔁 Passive Voice",q:"Complete no future passive (will): <em>\"The new stadium _______ next year.\"</em>",correct:"C) will be built",explain:"Future passive (will): <em>will + be + past participle</em>. <strong>will be built</strong>. Não esqueça do \"be\"!"},
+  {section:"🔁 Passive Voice",q:"Qual é a passive question correta?",correct:"C) When was the painting made?",explain:"Em passive question, o auxiliar (was) vem ANTES do sujeito (the painting), seguido do particípio (made)."},
+  {section:"🔁 Passive Voice",q:"Reescreva com \"going to\": <em>\"They are going to record the show.\"</em>",correct:"B) The show is going to be recorded.",explain:"Going to passive: <em>is/are + going to be + past participle</em>. \"Show\" é singular → <strong>is going to be recorded</strong>."},
+
+  {section:"⏳ Future Progressive",q:"Complete: <em>\"This time tomorrow, I _______ (study) for the test.\"</em>",correct:"C) will be studying",explain:"Future progressive: <em>will be + verb-ing</em>. O marcador \"this time tomorrow\" indica ação em andamento num momento futuro."},
+  {section:"⏳ Future Progressive",q:"Qual frase está correta no future progressive?",correct:"C) At 8pm tonight, we will be eating dinner.",explain:"Estrutura correta: <em>will be + verb-ing</em>. As outras esquecem o \"be\" ou o \"-ing\"."},
+  {section:"⏳ Future Progressive",q:"Qual frase é INCORRETA?",correct:"D) I'll be knowing the answer soon.",explain:"<strong>Know</strong> é verbo de estado (state verb) e normalmente NÃO vai pro future progressive. O certo seria: \"I'll know the answer soon.\""},
+  {section:"⏳ Future Progressive",q:"Forma negativa correta:",correct:"A) I will not be going to the party.",explain:"Negativa: <em>will not / won't + be + verb-ing</em>. A ordem certa é will → not → be → -ing."},
+
+  {section:"✅ Future Perfect",q:"Complete: <em>\"By 2050, we _______ (build) cities on Mars.\"</em>",correct:"C) will have built",explain:"Future perfect: <em>will + have + past participle</em>. Marcador \"by 2050\" é pista. Particípio de build = <strong>built</strong>."},
+  {section:"✅ Future Perfect",q:"Qual frase está correta?",correct:"C) By the time you arrive, I will have finished my homework.",explain:"Estrutura correta: <em>will + have + past participle</em>. As outras esquecem o \"have\" ou usam forma errada do particípio."},
+  {section:"✅ Future Perfect",q:"Complete: <em>\"By next month, she _______ (learn) all the irregular verbs.\"</em>",correct:"B) will have learned",explain:"\"By next month\" indica que a ação estará terminada antes de um momento futuro = future perfect. Particípio de learn = <strong>learned</strong>."},
+  {section:"✅ Future Perfect",q:"Qual marcador NÃO é típico do future perfect?",correct:"D) this time next week",explain:"\"This time next week\" é marcador típico do <strong>future progressive</strong> (ação em andamento), não do future perfect. Os outros (by the time, by 2030, before long) indicam ação completada."},
+
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha o verbo correto: <em>\"I want to _______ tennis next summer.\"</em>",correct:"B) take up",explain:"<strong>Take up</strong> = começar uma nova atividade. \"Practice\" seria pra quem já joga; \"beat\" é derrotar; \"set\" é estabelecer (record)."},
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha: <em>\"Don't forget to _______ to take your umbrella!\"</em>",correct:"B) remember",explain:"<strong>Remember</strong> = lembrar-se a si mesmo. \"Remind\" seria lembrar OUTRA pessoa."},
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha: <em>\"Brazil _______ Germany 1-0 and _______ the title.\"</em>",correct:"B) beat … won",explain:"<strong>Beat</strong> = derrotar um time/pessoa (Brazil beat Germany). <strong>Won</strong> = ganhar um troféu/prêmio (won the title)."},
+
+  {section:"🌳 Idioms &amp; Environment",q:"Qual idiom significa \"em apuros / em grandes problemas\"?",correct:"C) in deep water",explain:"<strong>In deep water</strong> = em encrenca séria. Ray of sunshine = pessoa alegre; down to earth = pé no chão; neck of the woods = região."},
+  {section:"🌳 Idioms &amp; Environment",q:"<em>\"Sorry, I can't go to the party — I'm feeling _______.\"</em>",correct:"A) under the weather",explain:"<strong>Under the weather</strong> = se sentindo mal/doente. É a expressão usada quando alguém não está 100%."},
+  {section:"🌳 Idioms &amp; Environment",q:"Qual problema ambiental significa \"derramamento de óleo\"?",correct:"B) oil spills",explain:"<strong>Oil spills</strong> = derramamento de óleo (no oceano, por exemplo). Solid waste = lixo sólido; soil erosion = erosão do solo; acid rain = chuva ácida."},
+  {section:"🌳 Idioms &amp; Environment",q:"Qual escrita está CORRETA?",correct:"A) greenhouse gases",explain:"<strong>Greenhouse</strong> é uma palavra só (green + house). <strong>Gases</strong> no plural (efeito estufa engloba vários gases). Atenção à ortografia exata!"}
+];
+
+function checkAutoUnlock(){
+  try{
+    const savedCode = localStorage.getItem('grammar_lab_sim_code');
+    const savedScore = localStorage.getItem('grammar_lab_sim_score');
+    if(savedCode && savedScore !== null){
+      unlock();
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+function tryUnlock(){
+  const input = document.getElementById('lock-input').value.trim().toUpperCase();
+  const err = document.getElementById('lock-err');
+  // Master code
+  if(input === 'ADULTO-OK'){unlock();return}
+  // Quiz format: SIM-X-XX
+  const pattern = /^SIM-(\d{1,2})-[A-Z2-9]{2}$/;
+  if(pattern.test(input)){
+    // Check if matches localStorage too
+    try{
+      const saved = localStorage.getItem('grammar_lab_sim_code');
+      if(saved === input){unlock();return}
+    }catch(e){}
+    // Accept any valid format (in case kid did on another device)
+    unlock();
+    return;
+  }
+  err.classList.add('show');
+  setTimeout(()=>err.classList.remove('show'),3000);
+}
+
+function unlock(){
+  document.getElementById('lock-screen').style.display = 'none';
+  document.getElementById('content').classList.add('show');
+  renderAnswers();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function relock(){
+  document.getElementById('content').classList.remove('show');
+  document.getElementById('lock-screen').style.display = 'flex';
+  document.getElementById('lock-input').value = '';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderAnswers(){
+  const container = document.getElementById('answers');
+  container.innerHTML = '';
+  let lastSection = '';
+  answers.forEach((a,i)=>{
+    if(a.section !== lastSection){
+      const sec = document.createElement('div');
+      sec.className = 'section-divider';
+      sec.textContent = a.section;
+      container.appendChild(sec);
+      lastSection = a.section;
+    }
+    const card = document.createElement('div');
+    card.className = 'answer-card';
+    card.innerHTML = `
+      <div class="ac-head">
+        <div class="ac-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="ac-q">${a.q}</div>
+      </div>
+      <div class="ac-answer">
+        <span class="ac-answer-label">✓ Correta:</span>
+        <span class="ac-answer-text">${a.correct}</span>
+      </div>
+      <div class="ac-explain">${a.explain}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+document.getElementById('lock-input').addEventListener('keypress',e=>{if(e.key==='Enter') tryUnlock()});
+
+// Try auto-unlock on load
+window.addEventListener('DOMContentLoaded',()=>{
+  checkAutoUnlock();
+});
+</script>
+
+</body>
+</html>

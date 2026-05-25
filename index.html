@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Lab — Kit de Inglês 9º ano — Guia dos Pais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg-deep:#080c12;--card:#161c26;--card-2:#1c2330;--border:#2a3344;--border-soft:#222a38;--text:#e6edf3;--text-dim:#8b95a7;--text-soft:#b8c2d3;--amber:#f4b942;--amber-soft:rgba(244,185,66,.15);--mint:#4dd0a9;--mint-soft:rgba(77,208,169,.15);--coral:#ec4899;--coral-soft:rgba(236,72,153,.15);--red:#ef4444;--red-soft:rgba(239,68,68,.18);--shadow:0 8px 24px rgba(0,0,0,.4);--shadow-soft:0 4px 14px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(244,185,66,.04) 0,transparent 50%),radial-gradient(circle at 80% 80%,rgba(77,208,169,.04) 0,transparent 50%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,1 58,15 58,37 30,51 2,37 2,15' fill='none' stroke='%23222a38' stroke-width='0.8'/></svg>");background-size:auto,auto,60px 52px;background-attachment:fixed;color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:60px}
+header{text-align:center;padding:40px 20px 26px;background:linear-gradient(180deg,rgba(244,185,66,.06) 0,transparent 100%);border-bottom:1px solid var(--border-soft)}
+.lab-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--amber);color:var(--amber);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;box-shadow:var(--shadow-soft)}
+.lab-badge::before{content:'';width:8px;height:8px;background:var(--amber);border-radius:50%;box-shadow:0 0 8px var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--amber) 0%,#fde68a 50%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--text-dim)}
+.unit-tag{display:block;margin-top:10px;font-size:.85rem;color:var(--text-soft);letter-spacing:.05em}
+main{max-width:880px;margin:0 auto;padding:30px 18px}
+
+.intro-card{background:var(--card);border:1px solid var(--border);border-left:5px solid var(--mint);border-radius:14px;padding:24px 26px;margin-bottom:30px;box-shadow:var(--shadow-soft)}
+.intro-card h2{font-family:'Space Grotesk',sans-serif;color:var(--mint);font-size:1.3rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.intro-card p{color:var(--text-soft);font-size:.94rem;margin-bottom:8px}
+.intro-card strong{color:var(--text);font-weight:600}
+.intro-card em{color:var(--amber);font-style:normal;font-weight:600}
+
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--text);margin:36px 0 16px;padding-left:14px;border-left:4px solid var(--amber);display:flex;align-items:center;gap:10px}
+.section-sub{font-family:'Caveat',cursive;color:var(--text-dim);font-size:1.1rem;font-weight:400}
+
+.files-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:30px}
+.file-card{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--amber);border-radius:14px;padding:22px 22px 20px;box-shadow:var(--shadow-soft);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;text-decoration:none;color:inherit;position:relative}
+.file-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--amber)}
+.file-card.mint{border-top-color:var(--mint)}
+.file-card.coral{border-top-color:var(--coral)}
+.file-card.locked{border-top-color:var(--red)}
+.file-icon{font-size:2rem;margin-bottom:10px}
+.file-step{font-family:'Caveat',cursive;color:var(--text-dim);font-size:1rem;margin-bottom:2px}
+.file-step strong{color:var(--amber);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.05em}
+.file-card.mint .file-step strong{color:var(--mint)}
+.file-card.coral .file-step strong{color:var(--coral)}
+.file-card.locked .file-step strong{color:var(--red)}
+.file-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.3}
+.file-desc{color:var(--text-soft);font-size:.88rem;flex:1;margin-bottom:14px}
+.file-cta{font-family:'Space Grotesk',sans-serif;color:var(--amber);font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:6px;letter-spacing:.05em}
+.file-card.mint .file-cta{color:var(--mint)}
+.file-card.coral .file-cta{color:var(--coral)}
+.file-card.locked .file-cta{color:var(--red)}
+.locked-tag{position:absolute;top:14px;right:14px;background:var(--red-soft);color:var(--red);padding:3px 8px;border-radius:6px;font-size:.7rem;font-weight:700;letter-spacing:.05em;border:1px solid var(--red);text-transform:uppercase}
+
+.how-it-works{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 28px;margin-bottom:30px;box-shadow:var(--shadow-soft)}
+.how-it-works h3{font-family:'Space Grotesk',sans-serif;color:var(--text);font-size:1.2rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.steps{display:grid;gap:14px}
+.step{display:flex;align-items:flex-start;gap:14px;padding:14px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:10px}
+.step-num{flex-shrink:0;width:34px;height:34px;background:linear-gradient(135deg,var(--amber),var(--mint));color:var(--bg-deep);font-family:'Space Grotesk',sans-serif;font-weight:700;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.step-text{color:var(--text-soft);font-size:.92rem;line-height:1.55}
+.step-text strong{color:var(--text);font-weight:600}
+.step-text em{color:var(--amber);font-style:normal}
+
+.codes-box{background:var(--coral-soft);border:1px solid var(--coral);border-left:5px solid var(--coral);border-radius:14px;padding:22px 24px;margin-bottom:30px}
+.codes-box h3{font-family:'Space Grotesk',sans-serif;color:var(--coral);font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.codes-list{display:grid;gap:10px;margin-top:10px}
+.code-item{background:var(--bg-deep);border:1px dashed var(--coral);border-radius:10px;padding:12px 14px}
+.code-item-key{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--coral);font-size:1rem;letter-spacing:.1em;margin-bottom:4px}
+.code-item-desc{color:var(--text-soft);font-size:.86rem}
+
+.tips-box{background:linear-gradient(135deg,#c9a227 0%,#e0b830 100%);color:#1a1206;border-radius:14px;padding:24px 26px;margin-bottom:30px;box-shadow:var(--shadow)}
+.tips-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.tips-box ul{list-style:none}
+.tips-box li{padding:7px 0 7px 22px;position:relative;font-size:.94rem;line-height:1.5}
+.tips-box li::before{content:'💡';position:absolute;left:0;font-size:.95rem}
+
+.footer-note{text-align:center;color:var(--text-dim);font-family:'Caveat',cursive;font-size:1.2rem;margin-top:40px;padding-top:20px;border-top:1px dashed var(--border)}
+
+@media(max-width:600px){header{padding:30px 16px 20px}.section-title{font-size:1.2rem}.intro-card,.how-it-works,.codes-box,.tips-box{padding:20px 18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="lab-badge">🧪 Kit Completo · Index</span>
+  <h1>GRAMMAR LAB</h1>
+  <p class="subtitle">english 9th grade · units 3 &amp; 4</p>
+  <span class="unit-tag">Passive Voice · Future Progressive · Future Perfect · Vocabulary</span>
+</header>
+
+<main>
+
+<div class="intro-card">
+  <h2>👋 Olá! Bem-vindos ao kit</h2>
+  <p>Este é o <strong>kit de estudos de Inglês</strong> baseado no livro <em>Breakthrough</em> (Macmillan Education), Units 3 e 4. Foi pensado para o aluno do <strong>9º ano</strong> revisar gramática, vocabulário e fazer um simulado realista antes da prova.</p>
+  <p>O kit tem <strong>5 arquivos</strong>, organizados na sequência ideal de estudo. Cada arquivo funciona sozinho — mas o melhor é seguir a ordem abaixo.</p>
+</div>
+
+<h2 class="section-title">📂 Arquivos do kit <span class="section-sub">~ na ordem de estudo ~</span></h2>
+
+<div class="files-grid">
+
+  <a class="file-card" href="ingles_breakthrough_leitura_guiada.html">
+    <div class="file-icon">📖</div>
+    <div class="file-step"><strong>ETAPA 1</strong></div>
+    <h3 class="file-title">Leitura Guiada</h3>
+    <p class="file-desc">8 blocos progressivos que ensinam toda a gramática e vocabulário, com áudio em inglês e mini-exercícios. Cada bloco só libera o próximo depois de concluído.</p>
+    <span class="file-cta">Começar leitura →</span>
+  </a>
+
+  <a class="file-card mint" href="ingles_breakthrough_resumo.html">
+    <div class="file-icon">📚</div>
+    <div class="file-step"><strong>ETAPA 2</strong></div>
+    <h3 class="file-title">Resumo Interativo</h3>
+    <p class="file-desc">5 abas com fórmulas, cards de virar, post-its, pegadinhas e glossário com áudio. Material de consulta rápida — para revisar antes da prova.</p>
+    <span class="file-cta">Abrir resumo →</span>
+  </a>
+
+  <a class="file-card" href="ingles_breakthrough_quiz.html">
+    <div class="file-icon">⚡</div>
+    <div class="file-step"><strong>ETAPA 3</strong></div>
+    <h3 class="file-title">Quiz Rápido</h3>
+    <p class="file-desc">10 questões curtas para testar o conhecimento. Gera código de liberação no final e mostra gabarito com explicações de por que cada alternativa errada está errada.</p>
+    <span class="file-cta">Fazer quiz →</span>
+  </a>
+
+  <a class="file-card coral" href="ingles_breakthrough_simulado.html">
+    <div class="file-icon">🎯</div>
+    <div class="file-step"><strong>ETAPA 4</strong></div>
+    <h3 class="file-title">Simulado Completo</h3>
+    <p class="file-desc">20 questões cobrindo todo o conteúdo. Sem ajuda externa — é treino realista pra prova. Gera código de liberação no final.</p>
+    <span class="file-cta">Iniciar simulado →</span>
+  </a>
+
+  <a class="file-card locked" href="ingles_breakthrough_simulado_gabarito.html">
+    <span class="locked-tag">🔒 Trancado</span>
+    <div class="file-icon">🔓</div>
+    <div class="file-step"><strong>ETAPA 5</strong></div>
+    <h3 class="file-title">Gabarito do Simulado</h3>
+    <p class="file-desc">Respostas e explicações detalhadas. Só abre com o código gerado pelo simulado, ou com o código mestre dos pais (<strong>ADULTO-OK</strong>).</p>
+    <span class="file-cta">Abrir gabarito →</span>
+  </a>
+
+</div>
+
+<div class="how-it-works">
+  <h3>⚙️ Como funciona o sistema de códigos</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">A criança faz o <strong>Quiz</strong> ou o <strong>Simulado</strong> sem ajuda.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Ao finalizar, aparece um <strong>código único</strong> (ex: <em>SIM-15-K7</em>) — o número do meio é a nota.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">A criança mostra o código pro adulto, ou abre o <strong>Gabarito</strong> no mesmo aparelho (que já desbloqueia automaticamente).</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">Com o código (ou com <em>ADULTO-OK</em>), o gabarito mostra todas as respostas certas e <strong>explicações</strong> do porquê.</div>
+    </div>
+  </div>
+</div>
+
+<div class="codes-box">
+  <h3>🔑 Códigos de acesso</h3>
+  <p style="color:var(--text-soft);font-size:.92rem;margin-bottom:6px">Existem 3 formas de liberar o gabarito do simulado:</p>
+  <div class="codes-list">
+    <div class="code-item">
+      <div class="code-item-key">SIM-X-XX</div>
+      <div class="code-item-desc">Código gerado automaticamente ao final do simulado. X é a nota.</div>
+    </div>
+    <div class="code-item">
+      <div class="code-item-key">ADULTO-OK</div>
+      <div class="code-item-desc">Código mestre. Use se a criança perdeu o código ou se você quer ver o gabarito direto.</div>
+    </div>
+    <div class="code-item">
+      <div class="code-item-key">Auto-desbloqueio</div>
+      <div class="code-item-desc">Se o simulado e o gabarito forem abertos no mesmo aparelho/navegador, o gabarito reconhece automaticamente.</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">💡 Dicas para os pais <span class="section-sub">~ como acompanhar ~</span></h2>
+
+<div class="tips-box">
+  <h3>Como acompanhar o estudo</h3>
+  <ul>
+    <li><strong>Ordem ideal:</strong> Leitura Guiada → Resumo → Quiz → Simulado → Gabarito (na mesma semana, dividindo em dias).</li>
+    <li><strong>Áudio em inglês:</strong> Todos os termos importantes têm botão 🔊. Incentive a criança a ouvir e repetir em voz alta — ajuda muito na pronúncia.</li>
+    <li><strong>Sem pular etapas:</strong> A Leitura Guiada trava o próximo bloco até concluir o anterior. Isso garante que tudo foi visto.</li>
+    <li><strong>Erros são bons:</strong> No Quiz, cada alternativa errada vem com explicação. Aproveite pra conversar sobre o porquê.</li>
+    <li><strong>Simulado é treino:</strong> Faça uma vez sem consultar nada — depois revise o gabarito junto.</li>
+    <li><strong>Refazer ajuda:</strong> Se a nota foi baixa, pode refazer o quiz/simulado pra reforçar.</li>
+  </ul>
+</div>
+
+<p class="footer-note">~ feito com carinho, em Tubarão/SC · Fábrica de Materiais ~</p>
+
+</main>
+
+</body>
+</html>

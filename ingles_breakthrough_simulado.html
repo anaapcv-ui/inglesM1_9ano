@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Lab — Simulado — Inglês 9º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--bg-deep:#080c12;--card:#161c26;--card-2:#1c2330;--border:#2a3344;--border-soft:#222a38;--text:#e6edf3;--text-dim:#8b95a7;--text-soft:#b8c2d3;--amber:#f4b942;--amber-soft:rgba(244,185,66,.15);--mint:#4dd0a9;--mint-soft:rgba(77,208,169,.15);--coral:#ec4899;--coral-soft:rgba(236,72,153,.15);--red:#ef4444;--red-soft:rgba(239,68,68,.18);--shadow:0 8px 24px rgba(0,0,0,.4);--shadow-soft:0 4px 14px rgba(0,0,0,.25)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);background-image:radial-gradient(circle at 20% 10%,rgba(244,185,66,.04) 0,transparent 50%),radial-gradient(circle at 80% 80%,rgba(77,208,169,.04) 0,transparent 50%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,1 58,15 58,37 30,51 2,37 2,15' fill='none' stroke='%23222a38' stroke-width='0.8'/></svg>");background-size:auto,auto,60px 52px;background-attachment:fixed;color:var(--text);line-height:1.6;min-height:100vh;padding-bottom:120px}
+header{text-align:center;padding:36px 20px 22px;background:linear-gradient(180deg,rgba(244,185,66,.06) 0,transparent 100%);border-bottom:1px solid var(--border-soft)}
+.lab-badge{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--coral);color:var(--coral);padding:6px 14px;border-radius:99px;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;box-shadow:var(--shadow-soft)}
+.lab-badge::before{content:'';width:8px;height:8px;background:var(--coral);border-radius:50%;box-shadow:0 0 8px var(--coral);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.02em;background:linear-gradient(135deg,var(--coral) 0%,#fde68a 50%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.subtitle{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--text-dim)}
+.unit-tag{display:block;margin-top:8px;font-size:.85rem;color:var(--text-soft);letter-spacing:.05em}
+.intro-card{max-width:780px;margin:24px auto 0;background:var(--card);border:1px solid var(--coral);border-left:5px solid var(--coral);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow-soft)}
+.intro-card h2{font-family:'Space Grotesk',sans-serif;color:var(--coral);font-size:1.1rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.intro-card ul{list-style:none;color:var(--text-soft);font-size:.92rem}
+.intro-card li{padding:6px 0 6px 22px;position:relative}
+.intro-card li::before{content:'▸';position:absolute;left:0;color:var(--amber)}
+.intro-card strong{color:var(--text)}
+.progress-wrap{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 16px;margin-top:20px}
+.progress-inner{max-width:780px;margin:0 auto}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-label{color:var(--text-dim);font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem}
+.progress-count{font-family:'Space Grotesk',sans-serif;color:var(--coral);font-weight:700;font-size:.95rem}
+.progress-bar{height:5px;background:var(--card);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--coral) 0%,var(--amber) 50%,var(--mint) 100%);border-radius:99px;transition:width .5s}
+main{max-width:780px;margin:0 auto;padding:24px 18px}
+.section-divider{margin:28px 0 14px;padding:10px 14px;background:var(--bg-deep);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;font-family:'Space Grotesk',sans-serif;color:var(--amber);font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:10px}
+.question{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 24px 20px;margin-bottom:20px;box-shadow:var(--shadow-soft);transition:border-color .3s,transform .2s}
+.question.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.question.missing{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral-soft)}
+.q-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.q-badge{flex-shrink:0;width:38px;height:38px;background:var(--coral);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.q-text{color:var(--text);font-size:.98rem;font-weight:500;flex:1}
+.q-text em{color:var(--mint);font-style:italic}
+.alternatives{display:flex;flex-direction:column;gap:8px}
+.alt{display:flex;align-items:center;gap:12px;background:var(--bg-deep);border:1px solid var(--border-soft);border-radius:10px;padding:12px 14px;cursor:pointer;transition:all .2s;width:100%;text-align:left;font-family:inherit;font-size:.93rem;color:var(--text-soft)}
+.alt:hover{border-color:var(--coral);color:var(--text)}
+.alt.selected{border-color:var(--coral);background:var(--coral-soft);color:var(--text)}
+.alt-letter{flex-shrink:0;width:28px;height:28px;background:var(--card-2);border:1px solid var(--border);color:var(--text-dim);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.85rem;transition:all .2s}
+.alt.selected .alt-letter{background:var(--coral);color:#fff;border-color:var(--coral)}
+.submit-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(13,17,23,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:14px 18px;z-index:40}
+.submit-inner{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
+.submit-status{font-family:'Space Grotesk',sans-serif;color:var(--text-dim);font-size:.85rem}
+.submit-status strong{color:var(--coral)}
+.submit-btn{background:linear-gradient(135deg,var(--coral),#c2185b);color:#fff;border:none;padding:13px 28px;font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.05em;border-radius:10px;cursor:pointer;transition:all .25s;box-shadow:0 4px 12px rgba(236,72,153,.25)}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(236,72,153,.4)}
+.submit-btn:disabled{opacity:.35;cursor:not-allowed;background:var(--card-2);color:var(--text-dim);box-shadow:none}
+.overlay{display:none;position:fixed;inset:0;background:rgba(8,12,18,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.result-card{background:var(--card);border:2px solid var(--coral);border-radius:18px;padding:36px 32px 30px;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.result-emoji{font-size:3.5rem;margin-bottom:8px}
+.result-title{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--coral) 0%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.result-score{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;color:var(--text);margin-bottom:6px}
+.result-score strong{color:var(--coral);font-size:1.6rem}
+.result-msg{color:var(--text-soft);margin-bottom:22px;font-family:'Caveat',cursive;font-size:1.2rem}
+.code-box{background:var(--bg-deep);border:1px dashed var(--mint);border-radius:12px;padding:18px;margin-bottom:18px}
+.code-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--text-dim);margin-bottom:6px}
+.code-value{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:var(--mint);letter-spacing:.1em}
+.code-help{margin-top:8px;color:var(--text-dim);font-size:.78rem;line-height:1.4}
+.close-btn{background:var(--coral);color:#fff;border:none;padding:11px 24px;font-family:'Space Grotesk',sans-serif;font-weight:700;border-radius:10px;cursor:pointer;font-size:.9rem}
+.locked-message{display:none;background:var(--card);border:2px solid var(--mint);border-radius:14px;padding:30px 28px;text-align:center;margin:30px auto 0;max-width:600px}
+.locked-message.show{display:block;animation:fadeIn .4s}
+.locked-icon{font-size:3rem;margin-bottom:12px}
+.locked-title{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--mint);margin-bottom:8px}
+.locked-text{color:var(--text-soft);font-size:.95rem;margin-bottom:14px}
+.locked-code{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;color:var(--mint);font-weight:700;letter-spacing:.12em;background:var(--bg-deep);padding:10px 18px;border-radius:10px;display:inline-block;border:1px dashed var(--mint)}
+@media(max-width:600px){header{padding:28px 16px 18px}.q-text{font-size:.92rem}.submit-inner{flex-direction:column;gap:8px}.submit-btn{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="lab-badge">🧪 Final Lab Test · 20 questions</span>
+  <h1>GRAMMAR LAB</h1>
+  <p class="subtitle">simulado · english 9th grade</p>
+  <span class="unit-tag">UNITS 3 &amp; 4 — Passive · Future Progressive · Future Perfect · Vocabulary</span>
+</header>
+
+<div class="intro-card">
+  <h2>📋 Antes de começar</h2>
+  <ul>
+    <li>São <strong>20 questões de múltipla escolha</strong> (A, B, C, D).</li>
+    <li>Responda <strong>todas</strong> antes de enviar.</li>
+    <li>Sem ajuda externa — é treino pra prova de verdade.</li>
+    <li>No final, você recebe um <strong>código de liberação</strong> pra abrir o gabarito.</li>
+    <li>Faça com calma. Boa sorte! 🍀</li>
+  </ul>
+</div>
+
+<div class="progress-wrap" id="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span class="progress-label">Progresso</span>
+      <span class="progress-count" id="progress-count">0 de 20 respondidas</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<main>
+
+<div class="locked-message" id="locked-message">
+  <div class="locked-icon">🎯</div>
+  <h3 class="locked-title">Simulado finalizado!</h3>
+  <p class="locked-text">Sua nota e seu código de liberação:</p>
+  <div class="locked-code" id="locked-code">SIM-X-XX</div>
+  <p class="locked-text" style="margin-top:14px;font-size:.88rem">Abra o arquivo <strong>Gabarito</strong> e digite esse código para ver as respostas e explicações.</p>
+</div>
+
+<div id="questions"></div>
+
+</main>
+
+<div class="submit-bar" id="submit-bar">
+  <div class="submit-inner">
+    <span class="submit-status"><strong id="status-count">0</strong>/20 respondidas</span>
+    <button class="submit-btn" id="submit-btn" disabled onclick="submitQuiz()">Finalizar simulado</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="result-card">
+    <div class="result-emoji" id="result-emoji">🏆</div>
+    <h2 class="result-title" id="result-title">Excelente!</h2>
+    <div class="result-score">Nota: <strong id="result-score">0</strong>/20</div>
+    <p class="result-msg" id="result-msg"></p>
+    <div class="code-box">
+      <div class="code-label">Código de liberação do gabarito</div>
+      <div class="code-value" id="code-value">SIM-0-XX</div>
+      <div class="code-help">Anote esse código.<br>Abra o arquivo <strong>Gabarito</strong> e digite-o para ver as respostas.</div>
+    </div>
+    <button class="close-btn" onclick="closeOverlay()">Entendi</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // ===== PASSIVE VOICE (6) =====
+  {section:"🔁 Passive Voice",q:"Reescreva na voz passiva (present): <em>\"Children read these books every year.\"</em>",alts:["These books are read by children every year.","These books is read by children every year.","These books were read by children every year.","These books read are by children every year."],correct:0},
+  {section:"🔁 Passive Voice",q:"Complete: <em>\"Cricket _______ in India by millions of people.\"</em>",alts:["is plays","is played","are played","is playing"],correct:1},
+  {section:"🔁 Passive Voice",q:"Reescreva no past passive: <em>\"Shakespeare wrote Romeo and Juliet.\"</em>",alts:["Romeo and Juliet was wrote by Shakespeare.","Romeo and Juliet was written by Shakespeare.","Romeo and Juliet were written by Shakespeare.","Romeo and Juliet is written by Shakespeare."],correct:1},
+  {section:"🔁 Passive Voice",q:"Complete no future passive (will): <em>\"The new stadium _______ next year.\"</em>",alts:["will built","will be build","will be built","will being built"],correct:2},
+  {section:"🔁 Passive Voice",q:"Qual é a passive question correta?",alts:["When the painting was made?","When did the painting made?","When was the painting made?","When were the painting made?"],correct:2},
+  {section:"🔁 Passive Voice",q:"Reescreva com \"going to\": <em>\"They are going to record the show.\"</em>",alts:["The show is going to be record.","The show is going to be recorded.","The show going to be recorded.","The show are going to be recorded."],correct:1},
+
+  // ===== FUTURE PROGRESSIVE (4) =====
+  {section:"⏳ Future Progressive",q:"Complete: <em>\"This time tomorrow, I _______ (study) for the test.\"</em>",alts:["will study","will be study","will be studying","am studying"],correct:2},
+  {section:"⏳ Future Progressive",q:"Qual frase está correta no future progressive?",alts:["At 8pm tonight, we will eating dinner.","At 8pm tonight, we will be eat dinner.","At 8pm tonight, we will be eating dinner.","At 8pm tonight, we are eating dinner."],correct:2},
+  {section:"⏳ Future Progressive",q:"Qual frase é INCORRETA?",alts:["I'll be living in Paris next year.","She'll be working at 10am.","They'll be travelling all summer.","I'll be knowing the answer soon."],correct:3},
+  {section:"⏳ Future Progressive",q:"Forma negativa correta:",alts:["I will not be going to the party.","I will be not going to the party.","I won't going to the party.","I not will be going to the party."],correct:0},
+
+  // ===== FUTURE PERFECT (4) =====
+  {section:"✅ Future Perfect",q:"Complete: <em>\"By 2050, we _______ (build) cities on Mars.\"</em>",alts:["will built","will be building","will have built","are building"],correct:2},
+  {section:"✅ Future Perfect",q:"Qual frase está correta?",alts:["By the time you arrive, I will finished my homework.","By the time you arrive, I will have finish my homework.","By the time you arrive, I will have finished my homework.","By the time you arrive, I will be finishing my homework."],correct:2},
+  {section:"✅ Future Perfect",q:"Complete: <em>\"By next month, she _______ (learn) all the irregular verbs.\"</em>",alts:["will learn","will have learned","will be learning","is learning"],correct:1},
+  {section:"✅ Future Perfect",q:"Qual marcador NÃO é típico do future perfect?",alts:["by the time","by 2030","before long","this time next week"],correct:3},
+
+  // ===== CONFUSING / SPORTING VERBS (3) =====
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha o verbo correto: <em>\"I want to _______ tennis next summer.\"</em>",alts:["practice","take up","beat","set"],correct:1},
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha: <em>\"Don't forget to _______ to take your umbrella!\"</em> (lembrar a si mesmo)",alts:["remind","remember","teach","train"],correct:1},
+  {section:"🏅 Confusing &amp; Sporting Verbs",q:"Escolha: <em>\"Brazil _______ Germany 1-0 and _______ the title.\"</em>",alts:["won … beat","beat … won","beat … beat","won … won"],correct:1},
+
+  // ===== NATURE IDIOMS / ENVIRONMENT (3) =====
+  {section:"🌳 Idioms &amp; Environment",q:"Qual idiom significa \"em apuros / em grandes problemas\"?",alts:["ray of sunshine","down to earth","in deep water","neck of the woods"],correct:2},
+  {section:"🌳 Idioms &amp; Environment",q:"<em>\"Sorry, I can't go to the party — I'm feeling _______.\"</em>",alts:["under the weather","down to earth","neck of the woods","ray of sunshine"],correct:0},
+  {section:"🌳 Idioms &amp; Environment",q:"Qual problema ambiental significa \"derramamento de óleo\"?",alts:["solid waste","oil spills","soil erosion","acid rain"],correct:1},
+  {section:"🌳 Idioms &amp; Environment",q:"Qual escrita está CORRETA?",alts:["greenhouse gases","green house gases","greenhouses gas","greens-house gas"],correct:0}
+];
+
+const userAnswers = new Array(questions.length).fill(null);
+let code = '';
+
+const qContainer = document.getElementById('questions');
+let lastSection = '';
+questions.forEach((q,i)=>{
+  if(q.section !== lastSection){
+    const div = document.createElement('div');
+    div.className = 'section-divider';
+    div.textContent = q.section;
+    qContainer.appendChild(div);
+    lastSection = q.section;
+  }
+  const div = document.createElement('div');
+  div.className = 'question';
+  div.id = 'q-'+i;
+  div.innerHTML = `
+    <div class="q-head">
+      <div class="q-badge">${String(i+1).padStart(2,'0')}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="alternatives">
+      ${q.alts.map((a,j)=>`
+        <button class="alt" data-q="${i}" data-alt="${j}" onclick="selectAlt(${i},${j},this)">
+          <span class="alt-letter">${String.fromCharCode(65+j)}</span>
+          <span>${a}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  qContainer.appendChild(div);
+});
+
+function selectAlt(qIdx,altIdx,btn){
+  userAnswers[qIdx] = altIdx;
+  const block = document.getElementById('q-'+qIdx);
+  block.classList.remove('missing','shake');
+  block.querySelectorAll('.alt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered = userAnswers.filter(a=>a!==null).length;
+  document.getElementById('progress-count').textContent = `${answered} de 20 respondidas`;
+  document.getElementById('status-count').textContent = answered;
+  document.getElementById('progress-fill').style.width = `${(answered/20)*100}%`;
+  document.getElementById('submit-btn').disabled = answered < 20;
+}
+
+function submitQuiz(){
+  if(userAnswers.includes(null)){
+    userAnswers.forEach((a,i)=>{if(a===null){document.getElementById('q-'+i).classList.add('missing','shake')}});
+    document.getElementById('q-'+userAnswers.indexOf(null)).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  let score = 0;
+  userAnswers.forEach((a,i)=>{if(a===questions[i].correct) score++});
+  const safeChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let suffix = '';
+  for(let i=0;i<2;i++){suffix += safeChars[Math.floor(Math.random()*safeChars.length)]}
+  code = `SIM-${score}-${suffix}`;
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('code-value').textContent = code;
+  let emoji,title,msg;
+  if(score>=18){emoji='🏆';title='Outstanding!';msg='Performance incrível! Está pronto pra prova.'}
+  else if(score>=15){emoji='🌟';title='Excellent!';msg='Muito bem! Revise só os pontos que escaparam.'}
+  else if(score>=10){emoji='👍';title='Good work!';msg='Bom desempenho. Olhe as questões que erraram pra reforçar.'}
+  else if(score>=6){emoji='📚';title='Keep studying!';msg='Você tá no caminho. Volta no Resumo e faz de novo.'}
+  else{emoji='💪';title='Try again!';msg='Não desista! Revise tudo no Resumo e tente outra vez.'}
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('overlay').classList.add('show');
+  try{localStorage.setItem('grammar_lab_sim_code',code);localStorage.setItem('grammar_lab_sim_score',score)}catch(e){}
+}
+
+function closeOverlay(){
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('submit-bar').style.display = 'none';
+  document.querySelectorAll('.question .alt').forEach(b=>{b.disabled=true;b.style.cursor='default'});
+  document.getElementById('locked-code').textContent = code;
+  document.getElementById('locked-message').classList.add('show');
+  document.getElementById('locked-message').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
+</body>
+</html>

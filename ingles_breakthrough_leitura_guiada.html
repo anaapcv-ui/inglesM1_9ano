@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Lab — Leitura Guiada — Inglês 9º ano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;
+  --bg-deep:#080c12;
+  --card:#161c26;
+  --card-2:#1c2330;
+  --border:#2a3344;
+  --border-soft:#222a38;
+  --text:#e6edf3;
+  --text-dim:#8b95a7;
+  --text-soft:#b8c2d3;
+  --amber:#f4b942;
+  --amber-soft:rgba(244,185,66,.15);
+  --mint:#4dd0a9;
+  --mint-soft:rgba(77,208,169,.15);
+  --coral:#ec4899;
+  --coral-soft:rgba(236,72,153,.15);
+  --red:#ef4444;
+  --red-soft:rgba(239,68,68,.18);
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --shadow-soft:0 4px 14px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 20% 10%,rgba(244,185,66,.04) 0,transparent 50%),
+    radial-gradient(circle at 80% 80%,rgba(77,208,169,.04) 0,transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,1 58,15 58,37 30,51 2,37 2,15' fill='none' stroke='%23222a38' stroke-width='0.8'/></svg>");
+  background-size:auto,auto,60px 52px;
+  background-attachment:fixed;
+  color:var(--text);
+  line-height:1.6;
+  min-height:100vh;
+  padding-bottom:60px;
+}
+
+/* ====== HEADER ====== */
+header{
+  text-align:center;
+  padding:42px 20px 24px;
+  background:linear-gradient(180deg,rgba(244,185,66,.06) 0,transparent 100%);
+  border-bottom:1px solid var(--border-soft);
+}
+.lab-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  border:1px solid var(--amber);
+  color:var(--amber);
+  padding:6px 14px;
+  border-radius:99px;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-soft);
+}
+.lab-badge::before{
+  content:'';
+  width:8px;height:8px;
+  background:var(--amber);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--amber);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2rem,6vw,3.4rem);
+  font-weight:700;
+  letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--amber) 0%,#fde68a 50%,var(--mint) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:8px;
+}
+.subtitle{
+  font-family:'Caveat',cursive;
+  font-size:1.4rem;
+  color:var(--text-dim);
+  font-weight:400;
+}
+.unit-tag{
+  display:block;
+  margin-top:10px;
+  font-size:.85rem;
+  color:var(--text-soft);
+  letter-spacing:.05em;
+}
+
+/* ====== PROGRESS STICKY ====== */
+.progress-wrap{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(13,17,23,.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 16px;
+  margin-bottom:30px;
+}
+.progress-inner{
+  max-width:980px;
+  margin:0 auto;
+}
+.progress-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  font-size:.85rem;
+}
+.progress-label{
+  color:var(--text-dim);
+  font-weight:500;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  font-size:.72rem;
+}
+.progress-count{
+  font-family:'Space Grotesk',sans-serif;
+  color:var(--amber);
+  font-weight:700;
+  font-size:1rem;
+}
+.dots{
+  display:flex;
+  gap:6px;
+  justify-content:space-between;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+.dot{
+  flex:1;
+  min-width:30px;
+  height:28px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--text-dim);
+  cursor:not-allowed;
+  transition:all .25s;
+  user-select:none;
+}
+.dot.unlocked{
+  cursor:pointer;
+  border-color:var(--amber);
+  color:var(--amber);
+}
+.dot.completed{
+  background:var(--mint-soft);
+  border-color:var(--mint);
+  color:var(--mint);
+}
+.dot.completed::before{content:'✓ ';font-size:.9rem}
+.dot.active{
+  box-shadow:0 0 0 2px var(--amber);
+}
+.progress-bar{
+  height:5px;
+  background:var(--card);
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--amber) 0%,var(--mint) 100%);
+  border-radius:99px;
+  transition:width .6s ease;
+}
+
+/* ====== MAIN ====== */
+main{
+  max-width:880px;
+  margin:0 auto;
+  padding:0 18px;
+}
+
+/* ====== BLOCK ====== */
+.block{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:28px 26px;
+  margin-bottom:26px;
+  box-shadow:var(--shadow);
+  position:relative;
+  transition:all .4s;
+}
+.block.locked{
+  opacity:.35;
+  pointer-events:none;
+  filter:blur(1.5px) grayscale(.5);
+}
+.block.locked::after{
+  content:'🔒  Conclua o bloco anterior para liberar';
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(13,17,23,.7);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:.95rem;
+  border-radius:16px;
+  pointer-events:none;
+  filter:none;
+}
+.block-header{
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  margin-bottom:20px;
+  padding-bottom:18px;
+  border-bottom:1px dashed var(--border);
+}
+.block-num{
+  flex-shrink:0;
+  width:48px;
+  height:48px;
+  background:linear-gradient(135deg,var(--amber),#d4a02e);
+  color:var(--bg-deep);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:1.3rem;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px rgba(244,185,66,.25);
+}
+.block-title-wrap{flex:1}
+.block-tag{
+  font-family:'Caveat',cursive;
+  color:var(--mint);
+  font-size:1.05rem;
+  display:block;
+  margin-bottom:2px;
+}
+.block-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.25;
+}
+
+/* ====== EXPLAIN BOX ====== */
+.explain{
+  background:var(--card-2);
+  border:1px solid var(--border-soft);
+  border-left:3px solid var(--amber);
+  border-radius:10px;
+  padding:18px 20px;
+  margin-bottom:20px;
+  font-size:.97rem;
+  color:var(--text-soft);
+}
+.explain p{margin-bottom:12px}
+.explain p:last-child{margin-bottom:0}
+.explain strong{color:var(--text);font-weight:600}
+.explain .formula{
+  display:inline-block;
+  background:var(--amber-soft);
+  color:var(--amber);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:6px;
+  margin:0 2px;
+  font-size:.92rem;
+}
+.explain ul{margin:8px 0 0 22px;color:var(--text-soft)}
+.explain li{margin-bottom:6px}
+
+/* ====== AUDIO TERM ====== */
+.audio-term{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--mint-soft);
+  border:1px solid var(--mint);
+  color:var(--mint);
+  padding:3px 8px 3px 10px;
+  border-radius:8px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:500;
+  font-size:.88rem;
+  margin:2px 3px;
+  vertical-align:middle;
+}
+.audio-btn{
+  background:var(--mint);
+  color:var(--bg-deep);
+  border:none;
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:.7rem;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .2s;
+  padding:0;
+}
+.audio-btn:hover{transform:scale(1.15)}
+.audio-btn:active{transform:scale(.95)}
+
+/* ====== EXAMPLE BOX ====== */
+.examples{
+  background:var(--bg-deep);
+  border:1px dashed var(--border);
+  border-radius:10px;
+  padding:14px 18px;
+  margin:12px 0;
+}
+.examples .ex-label{
+  font-family:'Caveat',cursive;
+  color:var(--amber);
+  font-size:1.05rem;
+  margin-bottom:6px;
+}
+.examples ul{list-style:none;margin:0}
+.examples li{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.92rem;
+  color:var(--text);
+  padding:5px 0;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.examples li::before{
+  content:'▸';
+  color:var(--mint);
+  font-size:.85rem;
+}
+
+/* ====== QUESTIONS ====== */
+.questions-label{
+  font-family:'Caveat',cursive;
+  font-size:1.5rem;
+  color:var(--coral);
+  margin:22px 0 12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.question{
+  margin-bottom:18px;
+  padding:14px 16px;
+  background:var(--bg-deep);
+  border:1px solid var(--border-soft);
+  border-radius:10px;
+}
+.q-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  color:var(--amber);
+  font-size:.85rem;
+  letter-spacing:.05em;
+  margin-bottom:6px;
+}
+.q-text{
+  color:var(--text);
+  margin-bottom:10px;
+  font-size:.95rem;
+}
+.q-text em{color:var(--mint);font-style:italic}
+textarea{
+  width:100%;
+  min-height:70px;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-size:.93rem;
+  resize:vertical;
+  transition:border-color .2s;
+}
+textarea:focus{
+  outline:none;
+  border-color:var(--amber);
+  box-shadow:0 0 0 3px var(--amber-soft);
+}
+textarea:disabled{opacity:.7;cursor:not-allowed}
+
+/* ====== MODEL ANSWER ====== */
+.model-answer{
+  display:none;
+  margin-top:12px;
+  background:var(--mint-soft);
+  border:1px solid var(--mint);
+  border-left:3px solid var(--mint);
+  border-radius:8px;
+  padding:12px 14px;
+}
+.model-label{
+  font-family:'Caveat',cursive;
+  color:var(--mint);
+  font-size:1.1rem;
+  margin-bottom:4px;
+  font-weight:700;
+}
+.model-text{
+  color:var(--text);
+  font-size:.92rem;
+}
+.model-text strong{color:var(--mint);font-family:'Space Grotesk',sans-serif}
+
+/* ====== SELF EVAL ====== */
+.self-eval{
+  display:none;
+  gap:10px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.eval-btn{
+  flex:1;
+  min-width:130px;
+  padding:9px 14px;
+  border-radius:8px;
+  font-family:'Inter',sans-serif;
+  font-size:.85rem;
+  font-weight:500;
+  cursor:pointer;
+  background:transparent;
+  transition:all .2s;
+}
+.eval-btn.ok{
+  border:1px solid var(--mint);
+  color:var(--mint);
+}
+.eval-btn.review{
+  border:1px solid var(--coral);
+  color:var(--coral);
+}
+.eval-btn.ok.selected{
+  background:var(--mint);
+  color:var(--bg-deep);
+  font-weight:700;
+}
+.eval-btn.review.selected{
+  background:var(--coral);
+  color:var(--bg-deep);
+  font-weight:700;
+}
+.eval-btn:disabled{cursor:not-allowed;opacity:.6}
+
+/* ====== CHECK BUTTON ====== */
+.check-btn{
+  display:block;
+  margin:20px auto 0;
+  background:linear-gradient(135deg,var(--amber),#d4a02e);
+  color:var(--bg-deep);
+  border:none;
+  padding:13px 30px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.95rem;
+  font-weight:700;
+  letter-spacing:.05em;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all .25s;
+  box-shadow:0 4px 12px rgba(244,185,66,.25);
+}
+.check-btn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(244,185,66,.4);
+}
+.check-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  background:var(--card-2);
+  color:var(--text-dim);
+  box-shadow:none;
+}
+
+/* ====== FINAL SCREEN ====== */
+#final-screen{display:none;margin-top:30px}
+.final-card{
+  background:linear-gradient(135deg,var(--card) 0%,var(--card-2) 100%);
+  border:1px solid var(--amber);
+  border-radius:16px;
+  padding:32px 26px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+  text-align:center;
+}
+.final-icon{font-size:3rem;margin-bottom:10px}
+.final-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--amber);
+  margin-bottom:8px;
+}
+.final-sub{
+  font-family:'Caveat',cursive;
+  color:var(--text-soft);
+  font-size:1.2rem;
+  margin-bottom:18px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:14px;
+  margin-top:18px;
+}
+.stat-box{
+  background:var(--bg-deep);
+  border:1px solid var(--border);
+  padding:18px 12px;
+  border-radius:10px;
+}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.4rem;
+  font-weight:700;
+  color:var(--amber);
+  line-height:1;
+  margin-bottom:4px;
+}
+.stat-num.mint{color:var(--mint)}
+.stat-num.coral{color:var(--coral)}
+.stat-label{
+  font-size:.8rem;
+  color:var(--text-dim);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+/* ====== PEGADINHAS CARD ====== */
+.warning-card{
+  background:var(--card);
+  border:1px solid var(--coral);
+  border-left:5px solid var(--coral);
+  border-radius:14px;
+  padding:24px 24px 22px;
+  margin-top:22px;
+  box-shadow:var(--shadow);
+}
+.warning-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.3rem;
+  font-weight:700;
+  color:var(--coral);
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.warning-list{list-style:none}
+.warning-list li{
+  padding:10px 0;
+  border-bottom:1px dashed var(--border-soft);
+  color:var(--text-soft);
+  font-size:.93rem;
+}
+.warning-list li:last-child{border-bottom:none}
+.warning-list strong{color:var(--coral);font-family:'Space Grotesk',sans-serif}
+
+/* ====== MOBILE ====== */
+@media(max-width:600px){
+  header{padding:30px 16px 20px}
+  .block{padding:22px 18px}
+  .block-num{width:42px;height:42px;font-size:1.1rem}
+  .block-title{font-size:1.15rem}
+  .dot{min-width:26px;font-size:.7rem}
+  .questions-label{font-size:1.3rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="lab-badge">🧪 Laboratório de Gramática</span>
+  <h1>GRAMMAR LAB</h1>
+  <p class="subtitle">leitura guiada · english 9th grade</p>
+  <span class="unit-tag">UNITS 3 & 4 — Passive Voice · Future Progressive · Future Perfect</span>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span class="progress-label">Progresso da missão</span>
+      <span class="progress-count" id="progress-count">0 de 8</span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ===================== BLOCK 1 ===================== -->
+<section class="block" id="block-1" data-block="1">
+  <div class="block-header">
+    <div class="block-num">1</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #1 ~</span>
+      <h2 class="block-title">The Passive — Simple Present</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>A <strong>voz passiva</strong> é usada quando queremos dar destaque para <strong>o que recebe a ação</strong> — não para quem faz. No livro, "Cricket <em>is played</em> by a lot of people in India" foca no <strong>esporte</strong>, não em quem joga.</p>
+    <p><strong>Fórmula no presente:</strong> <span class="formula">am / is / are + past participle</span></p>
+    <p>👉 Quem fez a ação aparece depois de <strong>by</strong> — mas só quando essa informação importa. Em muitos casos a gente nem precisa dizer.</p>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">The Olympics are held<button class="audio-btn" onclick="speak('The Olympics are held every four years')" aria-label="Ouvir">🔊</button></span> every four years.</li>
+      <li><span class="audio-term">Tennis is played<button class="audio-btn" onclick="speak('Tennis is played on grass courts')" aria-label="Ouvir">🔊</button></span> on grass courts at Wimbledon.</li>
+      <li><span class="audio-term">The medals are given<button class="audio-btn" onclick="speak('The medals are given out by the International Olympic Committee')" aria-label="Ouvir">🔊</button></span> out by the International Olympic Committee.</li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 1.1</div>
+    <p class="q-text">Reescreva na voz passiva (simple present):<br><em>"Many people drink coffee every morning."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>Coffee is drunk by many people every morning.</strong> — O foco vira o café (objeto), e o sujeito original ("many people") aparece com <em>by</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" data-eval="ok" onclick="evaluate(1,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" data-eval="review" onclick="evaluate(1,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 1.2</div>
+    <p class="q-text">Complete com a forma passiva correta:<br><em>"The mountains _______ (cover) by snow in December."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>are covered</strong> — sujeito plural ("mountains") pede <em>are</em>, e o verbo <em>cover</em> vira o particípio <em>covered</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(1,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(1,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 1.3</div>
+    <p class="q-text">Por que a frase <em>"Cricket is played by a lot of people in India"</em> usa voz passiva em vez de ativa?</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text">Porque <strong>o foco é o esporte (cricket)</strong>, não em quem joga. Quando o importante é a ação ou o objeto que recebe a ação, usamos passiva. A versão ativa ("A lot of people play cricket in India") mudaria o foco para "as pessoas".</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(1,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(1,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(1)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 2 ===================== -->
+<section class="block locked" id="block-2" data-block="2">
+  <div class="block-header">
+    <div class="block-num">2</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #2 ~</span>
+      <h2 class="block-title">The Passive — Simple Past</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>Agora a voz passiva no <strong>passado</strong>. A lógica é a mesma — só muda o tempo do verbo auxiliar.</p>
+    <p><strong>Fórmula no passado:</strong> <span class="formula">was / were + past participle</span></p>
+    <p>👉 <em>was</em> para sujeitos no singular, <em>were</em> para plural. O verbo principal continua no particípio (won, played, recognized, made…).</p>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">was won<button class="audio-btn" onclick="speak('The marathon was won by a Portuguese runner')" aria-label="Ouvir">🔊</button></span> · The marathon <strong>was won</strong> by a Portuguese runner.</li>
+      <li><span class="audio-term">was held<button class="audio-btn" onclick="speak('The first Wimbledon tennis tournament was held in 1877')" aria-label="Ouvir">🔊</button></span> · The first Wimbledon tournament <strong>was held</strong> in 1877.</li>
+      <li><span class="audio-term">wasn't played<button class="audio-btn" onclick="speak('Tennis wasn\\'t always played in the way that we know it today')" aria-label="Ouvir">🔊</button></span> · Tennis <strong>wasn't always played</strong> in the way that we know it today.</li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 2.1</div>
+    <p class="q-text">Reescreva na voz passiva (simple past):<br><em>"Andre de Grasse didn't break the world record."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>The world record wasn't broken by Andre de Grasse.</strong> — Negativa: <em>wasn't</em> + particípio <em>broken</em>. Sujeito vira "the world record".</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(2,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(2,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 2.2</div>
+    <p class="q-text">Reescreva na voz passiva:<br><em>"The witnesses recognized the suspect immediately."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>The suspect was recognized immediately (by the witnesses).</strong> — Sujeito singular pede <em>was</em>. O <em>by the witnesses</em> pode aparecer entre parênteses (opcional, mas comum na prova).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(2,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(2,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 2.3</div>
+    <p class="q-text">Reescreva na voz passiva:<br><em>"Ramos scored the winning goal."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>The winning goal was scored by Ramos.</strong> — Como Ramos é uma pessoa específica e importante para a frase, o <em>by Ramos</em> aparece (não dá pra omitir aqui).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(2,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(2,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(2)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 3 ===================== -->
+<section class="block locked" id="block-3" data-block="3">
+  <div class="block-header">
+    <div class="block-num">3</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #3 ~</span>
+      <h2 class="block-title">The Passive — Future (will / be going to)</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>Na voz passiva no <strong>futuro</strong>, temos <strong>duas fórmulas possíveis</strong>:</p>
+    <p><strong>Com WILL:</strong> <span class="formula">will be + past participle</span></p>
+    <p><strong>Com BE GOING TO:</strong> <span class="formula">is/are going to be + past participle</span></p>
+    <p>👉 O verbo principal sempre vai pro <strong>particípio passado</strong>. O auxiliar (will / going to) marca o futuro, e o <em>be</em> é obrigatório.</p>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">will be won<button class="audio-btn" onclick="speak('I think the World Cup will be won by Brazil')" aria-label="Ouvir">🔊</button></span> · I think the World Cup <strong>will be won</strong> by Brazil.</li>
+      <li><span class="audio-term">won't be won<button class="audio-btn" onclick="speak('The World Cup won\\'t be won by Spain')" aria-label="Ouvir">🔊</button></span> · The World Cup <strong>won't be won</strong> by Spain.</li>
+      <li><span class="audio-term">are going to be made<button class="audio-btn" onclick="speak('The medals are going to be made of bronze')" aria-label="Ouvir">🔊</button></span> · The medals <strong>are going to be made</strong> of bronze.</li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 3.1</div>
+    <p class="q-text">Complete com a forma futura passiva (will):<br><em>"I think the gold medal _______ (win) by the Chinese gymnast."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>will be won</strong> — Fórmula: <em>will + be + particípio (won)</em>. Cuidado para não esquecer o <em>be</em>!</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(3,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(3,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 3.2</div>
+    <p class="q-text">Reescreva na voz passiva:<br><em>"Brazil will win the World Cup."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>The World Cup will be won by Brazil.</strong> — Objeto vira sujeito, auxiliar <em>will</em>, depois <em>be + won</em>, e <em>by Brazil</em> no final.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(3,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(3,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 3.3</div>
+    <p class="q-text">Complete na negativa (going to):<br><em>"CDs _______ (not / sell) in stores in the future."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>aren't going to be sold</strong> — Sujeito plural (CDs) pede <em>aren't</em>. Não esquecer do <em>be</em> antes de <em>sold</em>!</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(3,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(3,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(3)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 4 ===================== -->
+<section class="block locked" id="block-4" data-block="4">
+  <div class="block-header">
+    <div class="block-num">4</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #4 ~</span>
+      <h2 class="block-title">Passive Questions</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>Para fazer <strong>perguntas na voz passiva</strong>, a gente <strong>inverte</strong> o auxiliar (am/is/are/was/were/will) com o sujeito.</p>
+    <p><strong>Fórmula:</strong> <span class="formula">(Wh-) + auxiliar + sujeito + past participle ?</span></p>
+    <p>👉 Os exemplos do livro mostram os 4 tempos:</p>
+    <ul>
+      <li><strong>Simple present:</strong> Is sushi eaten in Japan?</li>
+      <li><strong>Simple past:</strong> Were computers invented by Bill Gates?</li>
+      <li><strong>Will:</strong> Will the new school be built here?</li>
+      <li><strong>Going to:</strong> Is the TV show going to be recorded tomorrow?</li>
+    </ul>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">Where was the final played?<button class="audio-btn" onclick="speak('Where was the final played?')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">Were you given that car?<button class="audio-btn" onclick="speak('Were you given that car?')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">When was the Tour de France organized?<button class="audio-btn" onclick="speak('When was the Tour de France organized?')" aria-label="Ouvir">🔊</button></span></li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 4.1</div>
+    <p class="q-text">Faça uma pergunta passiva que tenha como resposta:<br><em>"I think these shoes are made of leather."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>Are these shoes made of leather?</strong> — Inverter <em>are</em> + sujeito (these shoes) + particípio (made).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(4,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(4,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 4.2</div>
+    <p class="q-text">Forme uma pergunta passiva usando os prompts:<br><em>"when / Tour de France / organize"</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>When was the Tour de France organized?</strong> — Wh-word (When) + was + sujeito + organized.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(4,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(4,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 4.3</div>
+    <p class="q-text">Complete a pergunta com o verbo correto na passiva:<br><em>"Where _______ the world's longest bridge _______ (complete) in 2018?"</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>was … completed</strong> — A pergunta fica: "Where was the world's longest bridge completed in 2018?" (passado passivo + Wh-word).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(4,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(4,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(4)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 5 ===================== -->
+<section class="block locked" id="block-5" data-block="5">
+  <div class="block-header">
+    <div class="block-num">5</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #5 ~</span>
+      <h2 class="block-title">Future Progressive</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>O <strong>future progressive</strong> indica uma ação que <strong>estará acontecendo</strong> num momento específico no futuro. Não é só "vai acontecer" — é <strong>"estará em andamento"</strong>.</p>
+    <p><strong>Fórmula:</strong> <span class="formula">will be + verb-ing</span></p>
+    <p>👉 <strong>Atenção:</strong> verbos de estado (be, seem, know, like, love, want…) <strong>normalmente NÃO</strong> usam future progressive. Você diz <em>"I'll know the answer"</em> e não <em>"I'll be knowing the answer"</em>.</p>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">will be looking<button class="audio-btn" onclick="speak('Next year, we will be looking to double the number of donations')" aria-label="Ouvir">🔊</button></span> · Next year, we <strong>will be looking</strong> to double the number of donations.</li>
+      <li><span class="audio-term">will be surfing<button class="audio-btn" onclick="speak('This time next month I will be surfing in Hawaii')" aria-label="Ouvir">🔊</button></span> · This time next month I <strong>will be surfing</strong> in Hawaii.</li>
+      <li><span class="audio-term">won't be going<button class="audio-btn" onclick="speak('Pablo won\\'t be going on the trip next month')" aria-label="Ouvir">🔊</button></span> · Pablo <strong>won't be going</strong> on the trip next month.</li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 5.1</div>
+    <p class="q-text">Complete usando future progressive na negativa:<br><em>"Pablo _______ (not go) on the trip next month — he isn't interested in skiing."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>won't be going</strong> — Negativa: <em>won't (= will not) + be + going</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(5,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(5,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 5.2</div>
+    <p class="q-text">Forme uma frase com future progressive a partir dos prompts:<br><em>"she / might / not / live / here / August / next year"</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>She might not be living here in August of next year.</strong> — Com <em>might</em> no lugar de <em>will</em>, a estrutura fica <em>might (not) + be + verb-ing</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(5,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(5,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 5.3</div>
+    <p class="q-text">Verdadeiro ou falso? Explique:<br><em>"Future progressive é usado para falar de ações já terminadas no futuro."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>FALSO.</strong> O future progressive fala de ações <strong>em progresso (em andamento)</strong> num momento futuro — não terminadas. Para ações terminadas antes de um momento futuro, usamos o <em>future perfect</em> (próximo bloco).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(5,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(5,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(5)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 6 ===================== -->
+<section class="block locked" id="block-6" data-block="6">
+  <div class="block-header">
+    <div class="block-num">6</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ formula #6 ~</span>
+      <h2 class="block-title">Future Perfect</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>O <strong>future perfect</strong> indica uma ação que <strong>já estará terminada</strong> antes de um certo momento no futuro. É como "olhar para trás" a partir de um ponto futuro.</p>
+    <p><strong>Fórmula:</strong> <span class="formula">will have + past participle</span></p>
+    <p>👉 Marcadores típicos que aparecem na prova: <strong>by + tempo</strong> (by 10pm, by January, by next year), <strong>before long</strong>, <strong>by the time…</strong></p>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Exemplos do livro 📖</div>
+    <ul>
+      <li><span class="audio-term">will have dumped<button class="audio-btn" onclick="speak('We will have dumped 8 million tons of plastic by the end of this year')" aria-label="Ouvir">🔊</button></span> · We <strong>will have dumped</strong> 8 million tons of plastic by the end of this year.</li>
+      <li><span class="audio-term">will have gotten<button class="audio-btn" onclick="speak('By the time they leave, we will have gotten into at least one silly argument')" aria-label="Ouvir">🔊</button></span> · By the time they leave, we <strong>will have gotten</strong> into at least one silly argument.</li>
+      <li><span class="audio-term">will have been<button class="audio-btn" onclick="speak('By this time next year, we will have been friends for 10 whole years')" aria-label="Ouvir">🔊</button></span> · By this time next year, we <strong>will have been</strong> friends for 10 whole years.</li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 6.1</div>
+    <p class="q-text">Complete com o future perfect:<br><em>"By this time next year, we _______ (be) friends for 10 whole years."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>will have been</strong> — Fórmula <em>will + have + been (particípio de be)</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(6,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(6,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 6.2</div>
+    <p class="q-text">Verdadeiro ou falso? Justifique:<br><em>"Time words like 'by' and 'before' are often used with the future perfect."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>VERDADEIRO.</strong> O future perfect quase sempre vem acompanhado de marcadores como <em>by 10pm</em>, <em>by January</em>, <em>by the time you read this</em>, <em>before long</em>. Esses marcadores são uma <strong>pista de prova</strong>: quando vir um <em>by</em> + tempo, pense em future perfect.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(6,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(6,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 6.3</div>
+    <p class="q-text">Complete na forma negativa:<br><em>"They _______ (not make) much progress by Friday. You need to be a bit more patient."</em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>won't have made</strong> (ou <em>will not have made</em>) — Negativa: <em>won't + have + made (particípio de make)</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(6,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(6,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(6)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 7 ===================== -->
+<section class="block locked" id="block-7" data-block="7">
+  <div class="block-header">
+    <div class="block-num">7</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ vocab lab ~</span>
+      <h2 class="block-title">Sporting Verbs &amp; Confusing Verbs</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p>Dois grupos de vocabulário que a prova adora misturar:</p>
+    <p><strong>SPORTING VERBS (verbos de esporte):</strong></p>
+    <ul>
+      <li><strong>take up</strong> = começar uma nova atividade. Ex: <em>I'll take up golf on the weekends.</em></li>
+      <li><strong>coaching</strong> = treinar alguém (como técnico). Ex: <em>My mom's coaching me to play squash.</em></li>
+      <li><strong>set (a record)</strong> = bater um recorde. Ex: <em>Usain Bolt has set a new world record in the 200m.</em></li>
+      <li><strong>got a bronze medal</strong> = ganhou medalha de bronze.</li>
+    </ul>
+    <p><strong>CONFUSING VERBS (cuidado pra não trocar!):</strong></p>
+    <ul>
+      <li><strong>remind</strong> (lembrar alguém de algo) ≠ <strong>remember</strong> (lembrar-se de algo)</li>
+      <li><strong>beat</strong> (derrotar alguém/algum time) ≠ <strong>win</strong> (ganhar um troféu/jogo/prêmio)</li>
+      <li><strong>training</strong> (treinar fisicamente) ≠ <strong>teaching</strong> (ensinar conteúdo)</li>
+      <li><strong>practice</strong> (praticar/treinar regularmente) ≠ <strong>play</strong> (jogar)</li>
+    </ul>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Ouça e fixe 🎧</div>
+    <ul>
+      <li><span class="audio-term">remind<button class="audio-btn" onclick="speak('remind')" aria-label="Ouvir">🔊</button></span> / <span class="audio-term">remember<button class="audio-btn" onclick="speak('remember')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">beat<button class="audio-btn" onclick="speak('beat')" aria-label="Ouvir">🔊</button></span> / <span class="audio-term">win<button class="audio-btn" onclick="speak('win')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">training<button class="audio-btn" onclick="speak('training')" aria-label="Ouvir">🔊</button></span> / <span class="audio-term">teaching<button class="audio-btn" onclick="speak('teaching')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">practice<button class="audio-btn" onclick="speak('practice')" aria-label="Ouvir">🔊</button></span> / <span class="audio-term">play<button class="audio-btn" onclick="speak('play')" aria-label="Ouvir">🔊</button></span></li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 7.1</div>
+    <p class="q-text">Escolha o verbo correto e explique:<br><em>"Can you _______ me to call Michael?"</em> (remind / remember)</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>remind</strong> — Porque a frase é "lembrar OUTRA pessoa de fazer algo" (eu lembrar VOCÊ). <em>Remember</em> seria "lembrar-se" (eu mesmo lembrar).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(7,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(7,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 7.2</div>
+    <p class="q-text">Escolha os verbos corretos:<br><em>"Munich _______ Manchester in the final to _______ the cup."</em> (beat / win)</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>beat … win</strong> — "Munich <em>beat</em> Manchester" (derrotou o time) "to <em>win</em> the cup" (para ganhar o troféu). <em>Beat</em> = pessoa/time; <em>win</em> = prêmio/troféu/jogo.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(7,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(7,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 7.3</div>
+    <p class="q-text">Explique com suas palavras a diferença entre <em>training</em> e <em>teaching</em>. Dê um exemplo de cada.</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>Training</strong> é treinar fisicamente / preparar para esporte ou atividade prática (ex: <em>"My coach is training me for the marathon"</em>). <strong>Teaching</strong> é ensinar conteúdo, matéria, habilidade intelectual (ex: <em>"My mom is teaching me to play squash"</em> — ensinando as regras e técnicas).</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(7,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(7,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(7)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== BLOCK 8 ===================== -->
+<section class="block locked" id="block-8" data-block="8">
+  <div class="block-header">
+    <div class="block-num">8</div>
+    <div class="block-title-wrap">
+      <span class="block-tag">~ vocab lab ~</span>
+      <h2 class="block-title">Nature Idioms &amp; Environmental Issues</h2>
+    </div>
+  </div>
+
+  <div class="explain">
+    <p><strong>NATURE IDIOMS</strong> são expressões fixas que usam palavras da natureza, mas <strong>não têm o sentido literal</strong>:</p>
+    <ul>
+      <li><strong>neck of the woods</strong> = região / área onde alguém mora</li>
+      <li><strong>down to earth</strong> = pessoa simples, "pé no chão"</li>
+      <li><strong>under the weather</strong> = se sentir mal, doente</li>
+      <li><strong>ray of sunshine</strong> = pessoa alegre, animada</li>
+      <li><strong>in deep water</strong> = em grandes problemas, encrencado</li>
+    </ul>
+    <p><strong>ENVIRONMENTAL ISSUES</strong> (atenção à ortografia — vai cair!):</p>
+    <ul>
+      <li><strong>oil spills</strong> · derramamento de óleo</li>
+      <li><strong>noise pollution</strong> · poluição sonora</li>
+      <li><strong>soil erosion</strong> · erosão do solo</li>
+      <li><strong>overfishing</strong> · pesca excessiva</li>
+      <li><strong>greenhouse gases</strong> · gases de efeito estufa</li>
+      <li><strong>climate change</strong> · mudança climática</li>
+      <li><strong>solid waste</strong> · lixo sólido</li>
+      <li><strong>acid rain</strong> · chuva ácida</li>
+      <li><strong>toxic waste</strong> · resíduos tóxicos</li>
+    </ul>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Ouça e fixe 🎧</div>
+    <ul>
+      <li><span class="audio-term">neck of the woods<button class="audio-btn" onclick="speak('neck of the woods')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">under the weather<button class="audio-btn" onclick="speak('under the weather')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">greenhouse gases<button class="audio-btn" onclick="speak('greenhouse gases')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">soil erosion<button class="audio-btn" onclick="speak('soil erosion')" aria-label="Ouvir">🔊</button></span></li>
+      <li><span class="audio-term">acid rain<button class="audio-btn" onclick="speak('acid rain')" aria-label="Ouvir">🔊</button></span></li>
+    </ul>
+  </div>
+
+  <p class="questions-label">✏️ Responda:</p>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 8.1</div>
+    <p class="q-text">Escolha a preposição correta e explique:<br><em>"Really? I never knew you lived in my neck _______ the woods!"</em> (of / in)</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text"><strong>of</strong> — A expressão fixa é <em>"my neck OF the woods"</em> (= minha área, minha região). É uma expressão idiomática — não dá pra traduzir literalmente.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(8,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(8,0,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 8.2</div>
+    <p class="q-text">Reorganize as letras para formar uma palavra ambiental:<br><em>oil <strong>spslli</strong></em></p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text">oil <strong>spills</strong> — derramamento de óleo. As letras embaralhadas <em>s-p-s-l-l-i</em> formam <em>spills</em>.</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(8,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(8,1,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-num">QUESTÃO 8.3</div>
+    <p class="q-text">O que significa a expressão <em>"under the weather"</em>? Use em uma frase.</p>
+    <textarea placeholder="Escreva sua resposta aqui..."></textarea>
+    <div class="model-answer">
+      <div class="model-label">📋 Resposta modelo</div>
+      <div class="model-text">Significa <strong>se sentir mal / doente</strong>. Exemplo do livro: <em>"Martha was feeling under the weather, so she called in sick to work."</em> (Martha estava se sentindo mal, então ligou avisando que faltaria por doença.)</div>
+    </div>
+    <div class="self-eval">
+      <button class="eval-btn ok" onclick="evaluate(8,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="evaluate(8,2,'review',this)">📝 Preciso revisar</button>
+    </div>
+  </div>
+
+  <button class="check-btn" onclick="checkAnswers(8)" disabled>Conferir minhas respostas</button>
+</section>
+
+<!-- ===================== FINAL SCREEN ===================== -->
+<section id="final-screen">
+  <div class="final-card">
+    <div class="final-icon">🏆</div>
+    <h2 class="final-title">Mission Complete!</h2>
+    <p class="final-sub">You've finished all 8 blocks of Grammar Lab.</p>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num mint" id="stat-ok">0</div>
+        <div class="stat-label">Acertei</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num coral" id="stat-review">0</div>
+        <div class="stat-label">Preciso revisar</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Blocos completos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-card">
+    <h3 class="warning-title">⚠️ Pegadinhas mais comuns na prova</h3>
+    <ul class="warning-list">
+      <li><strong>Esquecer o "be" na passiva futura:</strong> o certo é <em>"will <strong>be</strong> won"</em>, não <em>"will won"</em>. Sem o <em>be</em>, perde a questão.</li>
+      <li><strong>Confundir "was" e "were":</strong> sujeito singular = <em>was</em>; plural = <em>were</em>. A prova testa muito com sujeitos coletivos (the team, the medals…).</li>
+      <li><strong>Particípio passado errado:</strong> verbos irregulares precisam estar decorados. <em>Write→written, win→won, break→broken, give→given, hold→held, make→made.</em></li>
+      <li><strong>Trocar "remind" por "remember":</strong> remind = lembrar alguém. Remember = lembrar-se.</li>
+      <li><strong>Usar "beat" para troféu / "win" para time:</strong> beat um time, win um troféu — nunca o contrário.</li>
+      <li><strong>Confundir future progressive com future perfect:</strong> "will be doing" (em andamento) ≠ "will have done" (terminado). Marcador <em>by</em> + tempo = future perfect.</li>
+      <li><strong>Esquecer o "-ing" no future progressive:</strong> o certo é <em>will <strong>be looking</strong></em>, não <em>"will be look"</em>.</li>
+      <li><strong>Ortografia de environmental issues:</strong> <em>greenhouse</em> (uma palavra só), <em>overfishing</em> (com over), <em>acid rain</em> (não "acidic"). Decore.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ===== WEB SPEECH API ===== */
+function speak(text){
+  if(!('speechSynthesis' in window)){return}
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 1.0;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+/* ===== STATE ===== */
+const TOTAL = 8;
+const state = {};
+for(let i=1;i<=TOTAL;i++){
+  state[i] = {checked:false, evals:[null,null,null]};
+}
+
+/* ===== BUILD DOTS ===== */
+const dotsEl = document.getElementById('dots');
+for(let i=1;i<=TOTAL;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===1?' unlocked active':'');
+  d.dataset.block = i;
+  d.textContent = i;
+  d.addEventListener('click',()=>{
+    if(d.classList.contains('unlocked')||d.classList.contains('completed')){
+      document.getElementById('block-'+i).scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+  dotsEl.appendChild(d);
+}
+
+/* ===== TEXTAREA WATCH ===== */
+document.querySelectorAll('textarea').forEach(t=>{
+  t.addEventListener('input',()=>{
+    const block = t.closest('.block');
+    if(!block) return;
+    const num = parseInt(block.dataset.block);
+    updateCheckBtn(num);
+  });
+});
+
+function updateCheckBtn(num){
+  const block = document.getElementById('block-'+num);
+  const ts = block.querySelectorAll('textarea');
+  const all = Array.from(ts).every(t=>t.value.trim().length>=3);
+  const btn = block.querySelector('.check-btn');
+  btn.disabled = !all;
+}
+
+/* ===== CHECK ANSWERS ===== */
+function checkAnswers(num){
+  const block = document.getElementById('block-'+num);
+  block.querySelectorAll('textarea').forEach(t=>t.disabled=true);
+  block.querySelectorAll('.model-answer').forEach(el=>el.style.display='block');
+  block.querySelectorAll('.self-eval').forEach(el=>el.style.display='flex');
+  block.querySelector('.check-btn').style.display='none';
+  state[num].checked = true;
+}
+
+/* ===== SELF EVALUATE ===== */
+function evaluate(num, qIdx, val, btnEl){
+  state[num].evals[qIdx] = val;
+  const evalGroup = btnEl.parentElement;
+  evalGroup.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+  btnEl.classList.add('selected');
+
+  if(state[num].evals.every(e=>e!==null)){
+    completeBlock(num);
+  }
+}
+
+/* ===== COMPLETE BLOCK ===== */
+function completeBlock(num){
+  const dot = document.querySelector(`.dot[data-block="${num}"]`);
+  dot.classList.add('completed');
+  dot.classList.remove('active');
+
+  updateProgress();
+
+  if(num < TOTAL){
+    setTimeout(()=>{
+      const next = document.getElementById('block-'+(num+1));
+      next.classList.remove('locked');
+      const nextDot = document.querySelector(`.dot[data-block="${num+1}"]`);
+      nextDot.classList.add('unlocked','active');
+      next.scrollIntoView({behavior:'smooth',block:'start'});
+    },500);
+  } else {
+    setTimeout(()=>{
+      showFinal();
+    },500);
+  }
+}
+
+/* ===== PROGRESS ===== */
+function updateProgress(){
+  const done = Object.values(state).filter(s=>s.checked && s.evals.every(e=>e!==null)).length;
+  document.getElementById('progress-count').textContent = `${done} de ${TOTAL}`;
+  document.getElementById('progress-fill').style.width = `${(done/TOTAL)*100}%`;
+}
+
+/* ===== FINAL ===== */
+function showFinal(){
+  const final = document.getElementById('final-screen');
+  final.style.display = 'block';
+
+  let ok=0, review=0;
+  for(let i=1;i<=TOTAL;i++){
+    state[i].evals.forEach(e=>{
+      if(e==='ok') ok++;
+      else if(e==='review') review++;
+    });
+  }
+  document.getElementById('stat-ok').textContent = ok;
+  document.getElementById('stat-review').textContent = review;
+
+  setTimeout(()=>final.scrollIntoView({behavior:'smooth',block:'start'}),300);
+}
+</script>
+
+</body>
+</html>
