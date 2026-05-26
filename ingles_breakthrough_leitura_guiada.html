@@ -211,26 +211,28 @@ main{
   transition:all .4s;
 }
 .block.locked{
-  opacity:.35;
-  pointer-events:none;
-  filter:blur(1.5px) grayscale(.5);
+  opacity:.4;
+  filter:grayscale(.5);
 }
-.block.locked::after{
-  content:'🔒  Conclua o bloco anterior para liberar';
+.block.locked > *:not(.locked-overlay){
+  pointer-events:none;
+  user-select:none;
+}
+.locked-overlay{
+  display:none;
   position:absolute;
   inset:0;
-  display:flex;
   align-items:center;
   justify-content:center;
-  background:rgba(13,17,23,.7);
+  background:rgba(13,17,23,.75);
   color:var(--text);
   font-family:'Space Grotesk',sans-serif;
   font-weight:600;
   font-size:.95rem;
   border-radius:16px;
-  pointer-events:none;
-  filter:none;
+  z-index:5;
 }
+.block.locked .locked-overlay{display:flex}
 .block-header{
   display:flex;
   align-items:flex-start;
@@ -657,8 +659,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>Coffee is drunk by many people every morning.</strong> — O foco vira o café (objeto), e o sujeito original ("many people") aparece com <em>by</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" data-eval="ok" onclick="evaluate(1,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" data-eval="review" onclick="evaluate(1,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" data-eval="ok" onclick="selfEval(1,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" data-eval="review" onclick="selfEval(1,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -671,8 +673,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>are covered</strong> — sujeito plural ("mountains") pede <em>are</em>, e o verbo <em>cover</em> vira o particípio <em>covered</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(1,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(1,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(1,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(1,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -685,8 +687,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text">Porque <strong>o foco é o esporte (cricket)</strong>, não em quem joga. Quando o importante é a ação ou o objeto que recebe a ação, usamos passiva. A versão ativa ("A lot of people play cricket in India") mudaria o foco para "as pessoas".</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(1,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(1,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(1,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(1,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -729,8 +731,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>The world record wasn't broken by Andre de Grasse.</strong> — Negativa: <em>wasn't</em> + particípio <em>broken</em>. Sujeito vira "the world record".</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(2,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(2,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(2,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(2,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -743,8 +745,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>The suspect was recognized immediately (by the witnesses).</strong> — Sujeito singular pede <em>was</em>. O <em>by the witnesses</em> pode aparecer entre parênteses (opcional, mas comum na prova).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(2,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(2,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(2,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(2,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -757,8 +759,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>The winning goal was scored by Ramos.</strong> — Como Ramos é uma pessoa específica e importante para a frase, o <em>by Ramos</em> aparece (não dá pra omitir aqui).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(2,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(2,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(2,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(2,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -802,8 +804,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>will be won</strong> — Fórmula: <em>will + be + particípio (won)</em>. Cuidado para não esquecer o <em>be</em>!</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(3,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(3,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(3,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(3,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -816,8 +818,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>The World Cup will be won by Brazil.</strong> — Objeto vira sujeito, auxiliar <em>will</em>, depois <em>be + won</em>, e <em>by Brazil</em> no final.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(3,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(3,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(3,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(3,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -830,8 +832,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>aren't going to be sold</strong> — Sujeito plural (CDs) pede <em>aren't</em>. Não esquecer do <em>be</em> antes de <em>sold</em>!</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(3,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(3,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(3,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(3,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -880,8 +882,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>Are these shoes made of leather?</strong> — Inverter <em>are</em> + sujeito (these shoes) + particípio (made).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(4,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(4,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(4,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(4,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -894,8 +896,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>When was the Tour de France organized?</strong> — Wh-word (When) + was + sujeito + organized.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(4,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(4,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(4,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(4,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -908,8 +910,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>was … completed</strong> — A pergunta fica: "Where was the world's longest bridge completed in 2018?" (passado passivo + Wh-word).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(4,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(4,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(4,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(4,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -952,8 +954,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>won't be going</strong> — Negativa: <em>won't (= will not) + be + going</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(5,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(5,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(5,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(5,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -966,8 +968,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>She might not be living here in August of next year.</strong> — Com <em>might</em> no lugar de <em>will</em>, a estrutura fica <em>might (not) + be + verb-ing</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(5,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(5,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(5,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(5,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -980,8 +982,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>FALSO.</strong> O future progressive fala de ações <strong>em progresso (em andamento)</strong> num momento futuro — não terminadas. Para ações terminadas antes de um momento futuro, usamos o <em>future perfect</em> (próximo bloco).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(5,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(5,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(5,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(5,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1024,8 +1026,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>will have been</strong> — Fórmula <em>will + have + been (particípio de be)</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(6,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(6,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(6,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(6,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1038,8 +1040,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>VERDADEIRO.</strong> O future perfect quase sempre vem acompanhado de marcadores como <em>by 10pm</em>, <em>by January</em>, <em>by the time you read this</em>, <em>before long</em>. Esses marcadores são uma <strong>pista de prova</strong>: quando vir um <em>by</em> + tempo, pense em future perfect.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(6,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(6,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(6,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(6,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1052,8 +1054,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>won't have made</strong> (ou <em>will not have made</em>) — Negativa: <em>won't + have + made (particípio de make)</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(6,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(6,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(6,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(6,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1109,8 +1111,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>remind</strong> — Porque a frase é "lembrar OUTRA pessoa de fazer algo" (eu lembrar VOCÊ). <em>Remember</em> seria "lembrar-se" (eu mesmo lembrar).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(7,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(7,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(7,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(7,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1123,8 +1125,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>beat … win</strong> — "Munich <em>beat</em> Manchester" (derrotou o time) "to <em>win</em> the cup" (para ganhar o troféu). <em>Beat</em> = pessoa/time; <em>win</em> = prêmio/troféu/jogo.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(7,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(7,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(7,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(7,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1137,8 +1139,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>Training</strong> é treinar fisicamente / preparar para esporte ou atividade prática (ex: <em>"My coach is training me for the marathon"</em>). <strong>Teaching</strong> é ensinar conteúdo, matéria, habilidade intelectual (ex: <em>"My mom is teaching me to play squash"</em> — ensinando as regras e técnicas).</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(7,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(7,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(7,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(7,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1200,8 +1202,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text"><strong>of</strong> — A expressão fixa é <em>"my neck OF the woods"</em> (= minha área, minha região). É uma expressão idiomática — não dá pra traduzir literalmente.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(8,0,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(8,0,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(8,0,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(8,0,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1214,8 +1216,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text">oil <strong>spills</strong> — derramamento de óleo. As letras embaralhadas <em>s-p-s-l-l-i</em> formam <em>spills</em>.</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(8,1,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(8,1,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(8,1,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(8,1,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1228,8 +1230,8 @@ textarea:disabled{opacity:.7;cursor:not-allowed}
       <div class="model-text">Significa <strong>se sentir mal / doente</strong>. Exemplo do livro: <em>"Martha was feeling under the weather, so she called in sick to work."</em> (Martha estava se sentindo mal, então ligou avisando que faltaria por doença.)</div>
     </div>
     <div class="self-eval">
-      <button class="eval-btn ok" onclick="evaluate(8,2,'ok',this)">✅ Acertei</button>
-      <button class="eval-btn review" onclick="evaluate(8,2,'review',this)">📝 Preciso revisar</button>
+      <button class="eval-btn ok" onclick="selfEval(8,2,'ok',this)">✅ Acertei</button>
+      <button class="eval-btn review" onclick="selfEval(8,2,'review',this)">📝 Preciso revisar</button>
     </div>
   </div>
 
@@ -1308,6 +1310,14 @@ for(let i=1;i<=TOTAL;i++){
   dotsEl.appendChild(d);
 }
 
+/* ===== ADD LOCKED OVERLAYS ===== */
+document.querySelectorAll('.block').forEach(block=>{
+  const overlay = document.createElement('div');
+  overlay.className = 'locked-overlay';
+  overlay.innerHTML = '🔒 &nbsp; Conclua o bloco anterior para liberar';
+  block.appendChild(overlay);
+});
+
 /* ===== TEXTAREA WATCH ===== */
 document.querySelectorAll('textarea').forEach(t=>{
   t.addEventListener('input',()=>{
@@ -1337,7 +1347,7 @@ function checkAnswers(num){
 }
 
 /* ===== SELF EVALUATE ===== */
-function evaluate(num, qIdx, val, btnEl){
+function selfEval(num, qIdx, val, btnEl){
   state[num].evals[qIdx] = val;
   const evalGroup = btnEl.parentElement;
   evalGroup.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
@@ -1359,7 +1369,13 @@ function completeBlock(num){
   if(num < TOTAL){
     setTimeout(()=>{
       const next = document.getElementById('block-'+(num+1));
+      // Forçar remoção completa da classe locked
       next.classList.remove('locked');
+      // Garantir que todos os filhos voltem a aceitar interação
+      next.style.pointerEvents = 'auto';
+      next.querySelectorAll('*').forEach(el=>{
+        el.style.pointerEvents = '';
+      });
       const nextDot = document.querySelector(`.dot[data-block="${num+1}"]`);
       nextDot.classList.add('unlocked','active');
       next.scrollIntoView({behavior:'smooth',block:'start'});
